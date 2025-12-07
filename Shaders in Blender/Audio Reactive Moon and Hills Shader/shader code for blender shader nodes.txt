@@ -1,0 +1,3590 @@
+import bpy, mathutils
+
+mat = bpy.data.materials.new(name = "_____Best version so far")
+mat.use_nodes = True
+#initialize NodeGroup.002 node group
+def nodegroup_002_node_group():
+
+    nodegroup_002 = bpy.data.node_groups.new(type = 'ShaderNodeTree', name = "NodeGroup.002")
+
+    nodegroup_002.color_tag = 'NONE'
+    nodegroup_002.description = ""
+    nodegroup_002.default_group_node_width = 140
+    
+
+    #nodegroup_002 interface
+    #Socket Value
+    value_socket = nodegroup_002.interface.new_socket(name = "Value", in_out='OUTPUT', socket_type = 'NodeSocketFloat')
+    value_socket.default_value = 0.0
+    value_socket.min_value = -3.4028234663852886e+38
+    value_socket.max_value = 3.4028234663852886e+38
+    value_socket.subtype = 'NONE'
+    value_socket.attribute_domain = 'POINT'
+
+    #Socket Vector
+    vector_socket = nodegroup_002.interface.new_socket(name = "Vector", in_out='INPUT', socket_type = 'NodeSocketVector')
+    vector_socket.default_value = (0.0, 0.0, 0.0)
+    vector_socket.min_value = -3.4028234663852886e+38
+    vector_socket.max_value = 3.4028234663852886e+38
+    vector_socket.subtype = 'NONE'
+    vector_socket.attribute_domain = 'POINT'
+
+    #Socket Connect to wave texture here
+    connect_to_wave_texture_here_socket = nodegroup_002.interface.new_socket(name = "Connect to wave texture here", in_out='INPUT', socket_type = 'NodeSocketFloat')
+    connect_to_wave_texture_here_socket.default_value = -174.49998474121094
+    connect_to_wave_texture_here_socket.min_value = -10000.0
+    connect_to_wave_texture_here_socket.max_value = 10000.0
+    connect_to_wave_texture_here_socket.subtype = 'NONE'
+    connect_to_wave_texture_here_socket.attribute_domain = 'POINT'
+
+
+    #initialize nodegroup_002 nodes
+    #node Math.002
+    math_002 = nodegroup_002.nodes.new("ShaderNodeMath")
+    math_002.name = "Math.002"
+    math_002.operation = 'GREATER_THAN'
+    math_002.use_clamp = False
+
+    #node Math.006
+    math_006 = nodegroup_002.nodes.new("ShaderNodeMath")
+    math_006.name = "Math.006"
+    math_006.operation = 'MULTIPLY'
+    math_006.use_clamp = False
+    #Value_001
+    math_006.inputs[1].default_value = 31.499998092651367
+
+    #node Group Output
+    group_output = nodegroup_002.nodes.new("NodeGroupOutput")
+    group_output.name = "Group Output"
+    group_output.is_active_output = True
+
+    #node Wave Texture
+    wave_texture = nodegroup_002.nodes.new("ShaderNodeTexWave")
+    wave_texture.name = "Wave Texture"
+    wave_texture.bands_direction = 'X'
+    wave_texture.rings_direction = 'X'
+    wave_texture.wave_profile = 'SIN'
+    wave_texture.wave_type = 'BANDS'
+    #Vector
+    wave_texture.inputs[0].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    wave_texture.inputs[1].default_value = -0.10000050067901611
+    #Distortion
+    wave_texture.inputs[2].default_value = 6.899999618530273
+    #Detail
+    wave_texture.inputs[3].default_value = 7.100000381469727
+    #Detail Scale
+    wave_texture.inputs[4].default_value = 3.0
+    #Detail Roughness
+    wave_texture.inputs[5].default_value = 0.5563910007476807
+    #Phase Offset
+    wave_texture.inputs[6].default_value = 65.59999084472656
+
+    #node Mapping
+    mapping = nodegroup_002.nodes.new("ShaderNodeMapping")
+    mapping.name = "Mapping"
+    mapping.vector_type = 'POINT'
+    #Location
+    mapping.inputs[1].default_value = (-2.5999999046325684, 3.8999998569488525, 0.0)
+    #Rotation
+    mapping.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    mapping.inputs[3].default_value = (92.5, -7.999998569488525, -4.499998569488525)
+
+    #node Separate XYZ
+    separate_xyz = nodegroup_002.nodes.new("ShaderNodeSeparateXYZ")
+    separate_xyz.name = "Separate XYZ"
+
+    #node Wavey texture
+    wavey_texture = nodegroup_002.nodes.new("NodeGroupInput")
+    wavey_texture.label = "Wavey texture"
+    wavey_texture.name = "Wavey texture"
+
+    #node Math.004
+    math_004 = nodegroup_002.nodes.new("ShaderNodeMath")
+    math_004.name = "Math.004"
+    math_004.operation = 'SINE'
+    math_004.use_clamp = False
+
+
+    #Set locations
+    math_002.location = (126.705322265625, 125.02430725097656)
+    math_006.location = (-101.45008087158203, -53.02577209472656)
+    group_output.location = (316.7053527832031, 24.35746955871582)
+    wave_texture.location = (-797.26904296875, -109.87811279296875)
+    mapping.location = (-451.2070007324219, 270.5107421875)
+    separate_xyz.location = (-231.32485961914062, 218.434326171875)
+    wavey_texture.location = (-743.2096557617188, 24.35746955871582)
+    math_004.location = (-307.3722229003906, -101.0938720703125)
+
+    #Set dimensions
+    math_002.width, math_002.height = 140.0, 100.0
+    math_006.width, math_006.height = 140.0, 100.0
+    group_output.width, group_output.height = 140.0, 100.0
+    wave_texture.width, wave_texture.height = 150.0, 100.0
+    mapping.width, mapping.height = 140.0, 100.0
+    separate_xyz.width, separate_xyz.height = 140.0, 100.0
+    wavey_texture.width, wavey_texture.height = 140.0, 100.0
+    math_004.width, math_004.height = 140.0, 100.0
+
+    #initialize nodegroup_002 links
+    #math_002.Value -> group_output.Value
+    nodegroup_002.links.new(math_002.outputs[0], group_output.inputs[0])
+    #wavey_texture.Vector -> mapping.Vector
+    nodegroup_002.links.new(wavey_texture.outputs[0], mapping.inputs[0])
+    #mapping.Vector -> separate_xyz.Vector
+    nodegroup_002.links.new(mapping.outputs[0], separate_xyz.inputs[0])
+    #math_006.Value -> math_002.Value
+    nodegroup_002.links.new(math_006.outputs[0], math_002.inputs[1])
+    #math_004.Value -> math_006.Value
+    nodegroup_002.links.new(math_004.outputs[0], math_006.inputs[0])
+    #separate_xyz.Y -> math_002.Value
+    nodegroup_002.links.new(separate_xyz.outputs[1], math_002.inputs[0])
+    #wavey_texture.Connect to wave texture here -> math_004.Value
+    nodegroup_002.links.new(wavey_texture.outputs[1], math_004.inputs[0])
+    return nodegroup_002
+
+nodegroup_002 = nodegroup_002_node_group()
+
+#initialize Circle  node group
+def circle__node_group():
+
+    circle_ = bpy.data.node_groups.new(type = 'ShaderNodeTree', name = "Circle ")
+
+    circle_.color_tag = 'NONE'
+    circle_.description = ""
+    circle_.default_group_node_width = 140
+    
+
+    #circle_ interface
+    #Socket Color
+    color_socket = circle_.interface.new_socket(name = "Color", in_out='OUTPUT', socket_type = 'NodeSocketColor')
+    color_socket.default_value = (0.0, 0.0, 0.0, 0.0)
+    color_socket.attribute_domain = 'POINT'
+
+    #Socket Vector
+    vector_socket_1 = circle_.interface.new_socket(name = "Vector", in_out='INPUT', socket_type = 'NodeSocketVector')
+    vector_socket_1.default_value = (0.0, 0.0, 0.0)
+    vector_socket_1.min_value = -3.4028234663852886e+38
+    vector_socket_1.max_value = 3.4028234663852886e+38
+    vector_socket_1.subtype = 'NONE'
+    vector_socket_1.attribute_domain = 'POINT'
+
+    #Socket Circle Location
+    circle_location_socket = circle_.interface.new_socket(name = "Circle Location", in_out='INPUT', socket_type = 'NodeSocketVector')
+    circle_location_socket.default_value = (0.0, 0.0, 0.0)
+    circle_location_socket.min_value = -3.4028234663852886e+38
+    circle_location_socket.max_value = 3.4028234663852886e+38
+    circle_location_socket.subtype = 'TRANSLATION'
+    circle_location_socket.attribute_domain = 'POINT'
+
+    #Socket Cicle Rotation
+    cicle_rotation_socket = circle_.interface.new_socket(name = "Cicle Rotation", in_out='INPUT', socket_type = 'NodeSocketVector')
+    cicle_rotation_socket.default_value = (0.0, 0.0, 0.0)
+    cicle_rotation_socket.min_value = -3.4028234663852886e+38
+    cicle_rotation_socket.max_value = 3.4028234663852886e+38
+    cicle_rotation_socket.subtype = 'EULER'
+    cicle_rotation_socket.attribute_domain = 'POINT'
+
+    #Socket Circle Scale
+    circle_scale_socket = circle_.interface.new_socket(name = "Circle Scale", in_out='INPUT', socket_type = 'NodeSocketVector')
+    circle_scale_socket.default_value = (1.0, 1.0, 1.0)
+    circle_scale_socket.min_value = -3.4028234663852886e+38
+    circle_scale_socket.max_value = 3.4028234663852886e+38
+    circle_scale_socket.subtype = 'XYZ'
+    circle_scale_socket.attribute_domain = 'POINT'
+
+    #Socket Circle Size
+    circle_size_socket = circle_.interface.new_socket(name = "Circle Size", in_out='INPUT', socket_type = 'NodeSocketFloat')
+    circle_size_socket.default_value = 0.5
+    circle_size_socket.min_value = -10000.0
+    circle_size_socket.max_value = 10000.0
+    circle_size_socket.subtype = 'NONE'
+    circle_size_socket.attribute_domain = 'POINT'
+
+
+    #initialize circle_ nodes
+    #node Math.001
+    math_001 = circle_.nodes.new("ShaderNodeMath")
+    math_001.name = "Math.001"
+    math_001.operation = 'DIVIDE'
+    math_001.use_clamp = False
+    #Value_001
+    math_001.inputs[1].default_value = 41.0
+
+    #node Math
+    math = circle_.nodes.new("ShaderNodeMath")
+    math.name = "Math"
+    math.operation = 'LESS_THAN'
+    math.use_clamp = False
+
+    #node Separate XYZ
+    separate_xyz_1 = circle_.nodes.new("ShaderNodeSeparateXYZ")
+    separate_xyz_1.name = "Separate XYZ"
+
+    #node Vector Math
+    vector_math = circle_.nodes.new("ShaderNodeVectorMath")
+    vector_math.name = "Vector Math"
+    vector_math.operation = 'LENGTH'
+
+    #node Mapping
+    mapping_1 = circle_.nodes.new("ShaderNodeMapping")
+    mapping_1.name = "Mapping"
+    mapping_1.vector_type = 'POINT'
+
+    #node Group Input
+    group_input = circle_.nodes.new("NodeGroupInput")
+    group_input.name = "Group Input"
+
+    #node Group Output
+    group_output_1 = circle_.nodes.new("NodeGroupOutput")
+    group_output_1.name = "Group Output"
+    group_output_1.is_active_output = True
+
+    #node ColorRamp
+    colorramp = circle_.nodes.new("ShaderNodeValToRGB")
+    colorramp.name = "ColorRamp"
+    colorramp.color_ramp.color_mode = 'RGB'
+    colorramp.color_ramp.hue_interpolation = 'NEAR'
+    colorramp.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp.color_ramp.elements.remove(colorramp.color_ramp.elements[0])
+    colorramp_cre_0 = colorramp.color_ramp.elements[0]
+    colorramp_cre_0.position = 0.0
+    colorramp_cre_0.alpha = 1.0
+    colorramp_cre_0.color = (0.0, 0.0, 0.0, 1.0)
+
+    colorramp_cre_1 = colorramp.color_ramp.elements.new(0.36727264523506165)
+    colorramp_cre_1.alpha = 1.0
+    colorramp_cre_1.color = (1.0, 1.0, 1.0, 1.0)
+
+
+
+    #Set locations
+    math_001.location = (-160.8595733642578, -57.320220947265625)
+    math.location = (93.86918640136719, 39.177490234375)
+    separate_xyz_1.location = (-120.69248962402344, 80.1439208984375)
+    vector_math.location = (-336.5355224609375, 87.21603393554688)
+    mapping_1.location = (-556.3109741210938, 101.38775634765625)
+    group_input.location = (-773.9195556640625, 33.07683181762695)
+    group_output_1.location = (611.2293090820312, 29.637897491455078)
+    colorramp.location = (283.0949401855469, 37.739620208740234)
+
+    #Set dimensions
+    math_001.width, math_001.height = 140.0, 100.0
+    math.width, math.height = 140.0, 100.0
+    separate_xyz_1.width, separate_xyz_1.height = 140.0, 100.0
+    vector_math.width, vector_math.height = 140.0, 100.0
+    mapping_1.width, mapping_1.height = 140.0, 100.0
+    group_input.width, group_input.height = 140.0, 100.0
+    group_output_1.width, group_output_1.height = 140.0, 100.0
+    colorramp.width, colorramp.height = 240.0, 100.0
+
+    #initialize circle_ links
+    #colorramp.Color -> group_output_1.Color
+    circle_.links.new(colorramp.outputs[0], group_output_1.inputs[0])
+    #separate_xyz_1.X -> math.Value
+    circle_.links.new(separate_xyz_1.outputs[0], math.inputs[0])
+    #math_001.Value -> math.Value
+    circle_.links.new(math_001.outputs[0], math.inputs[1])
+    #math.Value -> colorramp.Fac
+    circle_.links.new(math.outputs[0], colorramp.inputs[0])
+    #vector_math.Value -> separate_xyz_1.Vector
+    circle_.links.new(vector_math.outputs[1], separate_xyz_1.inputs[0])
+    #mapping_1.Vector -> vector_math.Vector
+    circle_.links.new(mapping_1.outputs[0], vector_math.inputs[0])
+    #group_input.Vector -> mapping_1.Vector
+    circle_.links.new(group_input.outputs[0], mapping_1.inputs[0])
+    #group_input.Cicle Rotation -> mapping_1.Rotation
+    circle_.links.new(group_input.outputs[2], mapping_1.inputs[2])
+    #group_input.Circle Scale -> mapping_1.Scale
+    circle_.links.new(group_input.outputs[3], mapping_1.inputs[3])
+    #group_input.Circle Location -> mapping_1.Location
+    circle_.links.new(group_input.outputs[1], mapping_1.inputs[1])
+    #group_input.Circle Size -> math_001.Value
+    circle_.links.new(group_input.outputs[4], math_001.inputs[0])
+    return circle_
+
+circle_ = circle__node_group()
+
+#initialize _____Best version so far node group
+def _____best_version_so_far_node_group():
+
+    _____best_version_so_far = mat.node_tree
+    #start with a clean node tree
+    for node in _____best_version_so_far.nodes:
+        _____best_version_so_far.nodes.remove(node)
+    _____best_version_so_far.color_tag = 'NONE'
+    _____best_version_so_far.description = ""
+    _____best_version_so_far.default_group_node_width = 140
+    
+
+    #_____best_version_so_far interface
+
+    #initialize _____best_version_so_far nodes
+    #node Stars
+    stars = _____best_version_so_far.nodes.new("NodeFrame")
+    stars.label = "Split Stars"
+    stars.name = "Stars"
+    stars.use_custom_color = True
+    stars.color = (1.0, 0.6210430860519409, 0.0)
+    stars.label_size = 64
+    stars.shrink = True
+
+    #node Frame.001
+    frame_001 = _____best_version_so_far.nodes.new("NodeFrame")
+    frame_001.name = "Frame.001"
+    frame_001.use_custom_color = True
+    frame_001.color = (0.11260093003511429, 0.1996947079896927, 0.69441819190979)
+    frame_001.label_size = 20
+    frame_001.shrink = True
+
+    #node Frame.003
+    frame_003 = _____best_version_so_far.nodes.new("NodeFrame")
+    frame_003.label = "split between river"
+    frame_003.name = "Frame.003"
+    frame_003.use_custom_color = True
+    frame_003.color = (0.025998283177614212, 0.017054909840226173, 0.1932952105998993)
+    frame_003.label_size = 20
+    frame_003.shrink = True
+
+    #node Frame.002
+    frame_002 = _____best_version_so_far.nodes.new("NodeFrame")
+    frame_002.name = "Frame.002"
+    frame_002.use_custom_color = True
+    frame_002.color = (0.08063167333602905, 0.22609543800354004, 0.03369423747062683)
+    frame_002.label_size = 20
+    frame_002.shrink = True
+
+    #node Frame
+    frame = _____best_version_so_far.nodes.new("NodeFrame")
+    frame.name = "Frame"
+    frame.use_custom_color = True
+    frame.color = (0.08466330170631409, 0.02486661821603775, 0.22122696042060852)
+    frame.label_size = 20
+    frame.shrink = True
+
+    #node Frame.004
+    frame_004 = _____best_version_so_far.nodes.new("NodeFrame")
+    frame_004.label = "MOON"
+    frame_004.name = "Frame.004"
+    frame_004.use_custom_color = True
+    frame_004.color = (0.6787248253822327, 0.8209256529808044, 1.0)
+    frame_004.label_size = 64
+    frame_004.shrink = False
+
+    #node Abstract Base
+    abstract_base = _____best_version_so_far.nodes.new("NodeFrame")
+    abstract_base.label = "Abstract base"
+    abstract_base.name = "Abstract Base"
+    abstract_base.label_size = 20
+    abstract_base.shrink = True
+
+    #node ColorRamp.007
+    colorramp_007 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_007.name = "ColorRamp.007"
+    colorramp_007.color_ramp.color_mode = 'RGB'
+    colorramp_007.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_007.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_007.color_ramp.elements.remove(colorramp_007.color_ramp.elements[0])
+    colorramp_007_cre_0 = colorramp_007.color_ramp.elements[0]
+    colorramp_007_cre_0.position = 0.10152509063482285
+    colorramp_007_cre_0.alpha = 1.0
+    colorramp_007_cre_0.color = (0.3472454845905304, 0.37031272053718567, 0.6357159614562988, 1.0)
+
+    colorramp_007_cre_1 = colorramp_007.color_ramp.elements.new(0.2900185286998749)
+    colorramp_007_cre_1.alpha = 1.0
+    colorramp_007_cre_1.color = (0.08933399617671967, 0.10155021399259567, 0.22532886266708374, 1.0)
+
+    colorramp_007_cre_2 = colorramp_007.color_ramp.elements.new(0.4459882378578186)
+    colorramp_007_cre_2.alpha = 1.0
+    colorramp_007_cre_2.color = (0.02475573495030403, 0.02654172107577324, 0.06747017800807953, 1.0)
+
+    colorramp_007_cre_3 = colorramp_007.color_ramp.elements.new(0.49461331963539124)
+    colorramp_007_cre_3.alpha = 1.0
+    colorramp_007_cre_3.color = (0.024324607104063034, 0.02118740975856781, 0.03735305741429329, 1.0)
+
+    colorramp_007_cre_4 = colorramp_007.color_ramp.elements.new(0.5788097381591797)
+    colorramp_007_cre_4.alpha = 1.0
+    colorramp_007_cre_4.color = (0.07279800623655319, 0.08915325254201889, 0.18070943653583527, 1.0)
+
+    colorramp_007_cre_5 = colorramp_007.color_ramp.elements.new(0.5937302708625793)
+    colorramp_007_cre_5.alpha = 1.0
+    colorramp_007_cre_5.color = (0.16202937066555023, 0.49693313241004944, 0.0, 1.0)
+
+    colorramp_007_cre_6 = colorramp_007.color_ramp.elements.new(0.6143006086349487)
+    colorramp_007_cre_6.alpha = 1.0
+    colorramp_007_cre_6.color = (0.16190998256206512, 0.496933251619339, 0.0, 1.0)
+
+    colorramp_007_cre_7 = colorramp_007.color_ramp.elements.new(0.6222290992736816)
+    colorramp_007_cre_7.alpha = 1.0
+    colorramp_007_cre_7.color = (0.021052896976470947, 0.01699608564376831, 0.035802438855171204, 1.0)
+
+    #Fac
+    colorramp_007.inputs[0].default_value = 0.5
+
+    #node ColorRamp.006
+    colorramp_006 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_006.name = "ColorRamp.006"
+    colorramp_006.color_ramp.color_mode = 'RGB'
+    colorramp_006.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_006.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_006.color_ramp.elements.remove(colorramp_006.color_ramp.elements[0])
+    colorramp_006_cre_0 = colorramp_006.color_ramp.elements[0]
+    colorramp_006_cre_0.position = 0.2184554636478424
+    colorramp_006_cre_0.alpha = 1.0
+    colorramp_006_cre_0.color = (0.06533458828926086, 0.10878514498472214, 0.19392599165439606, 1.0)
+
+    colorramp_006_cre_1 = colorramp_006.color_ramp.elements.new(0.3948017656803131)
+    colorramp_006_cre_1.alpha = 1.0
+    colorramp_006_cre_1.color = (0.22696588933467865, 0.3613068759441376, 0.6514057517051697, 1.0)
+
+    colorramp_006_cre_2 = colorramp_006.color_ramp.elements.new(0.5336117148399353)
+    colorramp_006_cre_2.alpha = 1.0
+    colorramp_006_cre_2.color = (0.7835378646850586, 0.6653875112533569, 0.3662526309490204, 1.0)
+
+    colorramp_006_cre_3 = colorramp_006.color_ramp.elements.new(0.5898181200027466)
+    colorramp_006_cre_3.alpha = 1.0
+    colorramp_006_cre_3.color = (0.6172067523002625, 0.26635563373565674, 0.5028864741325378, 1.0)
+
+    colorramp_006_cre_4 = colorramp_006.color_ramp.elements.new(0.7691221237182617)
+    colorramp_006_cre_4.alpha = 1.0
+    colorramp_006_cre_4.color = (0.07970140129327774, 0.06220966950058937, 0.1453803926706314, 1.0)
+
+    #Fac
+    colorramp_006.inputs[0].default_value = 0.5
+
+    #node ColorRamp.009
+    colorramp_009 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_009.name = "ColorRamp.009"
+    colorramp_009.color_ramp.color_mode = 'RGB'
+    colorramp_009.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_009.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_009.color_ramp.elements.remove(colorramp_009.color_ramp.elements[0])
+    colorramp_009_cre_0 = colorramp_009.color_ramp.elements[0]
+    colorramp_009_cre_0.position = 0.0
+    colorramp_009_cre_0.alpha = 1.0
+    colorramp_009_cre_0.color = (0.048171836882829666, 0.13563336431980133, 0.015208516269922256, 1.0)
+
+    colorramp_009_cre_1 = colorramp_009.color_ramp.elements.new(0.479886531829834)
+    colorramp_009_cre_1.alpha = 1.0
+    colorramp_009_cre_1.color = (0.02475573495030403, 0.02654172107577324, 0.06747017800807953, 1.0)
+
+    colorramp_009_cre_2 = colorramp_009.color_ramp.elements.new(0.4867321848869324)
+    colorramp_009_cre_2.alpha = 1.0
+    colorramp_009_cre_2.color = (0.8387991189956665, 0.18782080709934235, 0.013702086172997952, 1.0)
+
+    colorramp_009_cre_3 = colorramp_009.color_ramp.elements.new(0.5045222043991089)
+    colorramp_009_cre_3.alpha = 1.0
+    colorramp_009_cre_3.color = (0.9105246067047119, 0.565060555934906, 0.09346268326044083, 1.0)
+
+    colorramp_009_cre_4 = colorramp_009.color_ramp.elements.new(0.514779269695282)
+    colorramp_009_cre_4.alpha = 1.0
+    colorramp_009_cre_4.color = (0.5904227495193481, 0.041036516427993774, 0.02574627660214901, 1.0)
+
+    colorramp_009_cre_5 = colorramp_009.color_ramp.elements.new(0.5412495136260986)
+    colorramp_009_cre_5.alpha = 1.0
+    colorramp_009_cre_5.color = (0.011067485436797142, 0.009151540696620941, 0.01786896400153637, 1.0)
+
+    colorramp_009_cre_6 = colorramp_009.color_ramp.elements.new(0.989906907081604)
+    colorramp_009_cre_6.alpha = 1.0
+    colorramp_009_cre_6.color = (0.024324607104063034, 0.02118740975856781, 0.03735305741429329, 1.0)
+
+    #Fac
+    colorramp_009.inputs[0].default_value = 0.5
+
+    #node ColorRamp.012
+    colorramp_012 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_012.name = "ColorRamp.012"
+    colorramp_012.color_ramp.color_mode = 'RGB'
+    colorramp_012.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_012.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_012.color_ramp.elements.remove(colorramp_012.color_ramp.elements[0])
+    colorramp_012_cre_0 = colorramp_012.color_ramp.elements[0]
+    colorramp_012_cre_0.position = 0.0
+    colorramp_012_cre_0.alpha = 1.0
+    colorramp_012_cre_0.color = (0.006995412986725569, 0.013702086172997952, 0.03433981165289879, 1.0)
+
+    colorramp_012_cre_1 = colorramp_012.color_ramp.elements.new(0.28967946767807007)
+    colorramp_012_cre_1.alpha = 1.0
+    colorramp_012_cre_1.color = (0.0802198275923729, 0.1247718334197998, 0.21223078668117523, 1.0)
+
+    colorramp_012_cre_2 = colorramp_012.color_ramp.elements.new(0.4651612937450409)
+    colorramp_012_cre_2.alpha = 1.0
+    colorramp_012_cre_2.color = (0.26225075125694275, 0.4178851246833801, 0.44520121812820435, 1.0)
+
+    colorramp_012_cre_3 = colorramp_012.color_ramp.elements.new(0.4896416664123535)
+    colorramp_012_cre_3.alpha = 1.0
+    colorramp_012_cre_3.color = (0.6653875112533569, 0.45078593492507935, 0.24620138108730316, 1.0)
+
+    colorramp_012_cre_4 = colorramp_012.color_ramp.elements.new(0.5755942463874817)
+    colorramp_012_cre_4.alpha = 1.0
+    colorramp_012_cre_4.color = (0.44520121812820435, 0.21586059033870697, 0.04091520607471466, 1.0)
+
+    colorramp_012_cre_5 = colorramp_012.color_ramp.elements.new(0.6921807527542114)
+    colorramp_012_cre_5.alpha = 1.0
+    colorramp_012_cre_5.color = (0.0076522184535861015, 0.0032538867089897394, 0.042310986667871475, 1.0)
+
+    #Fac
+    colorramp_012.inputs[0].default_value = 0.5
+
+    #node ColorRamp.013
+    colorramp_013 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_013.name = "ColorRamp.013"
+    colorramp_013.color_ramp.color_mode = 'RGB'
+    colorramp_013.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_013.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_013.color_ramp.elements.remove(colorramp_013.color_ramp.elements[0])
+    colorramp_013_cre_0 = colorramp_013.color_ramp.elements[0]
+    colorramp_013_cre_0.position = 0.2278718799352646
+    colorramp_013_cre_0.alpha = 1.0
+    colorramp_013_cre_0.color = (0.006995412986725569, 0.013702086172997952, 0.03433981165289879, 1.0)
+
+    colorramp_013_cre_1 = colorramp_013.color_ramp.elements.new(0.32357776165008545)
+    colorramp_013_cre_1.alpha = 1.0
+    colorramp_013_cre_1.color = (0.0802198275923729, 0.1247718334197998, 0.21223078668117523, 1.0)
+
+    colorramp_013_cre_2 = colorramp_013.color_ramp.elements.new(0.512242317199707)
+    colorramp_013_cre_2.alpha = 1.0
+    colorramp_013_cre_2.color = (0.26225075125694275, 0.4178851246833801, 0.44520121812820435, 1.0)
+
+    colorramp_013_cre_3 = colorramp_013.color_ramp.elements.new(0.5593218207359314)
+    colorramp_013_cre_3.alpha = 1.0
+    colorramp_013_cre_3.color = (0.6653876304626465, 0.48665255308151245, 0.10597312450408936, 1.0)
+
+    colorramp_013_cre_4 = colorramp_013.color_ramp.elements.new(0.6038431525230408)
+    colorramp_013_cre_4.alpha = 1.0
+    colorramp_013_cre_4.color = (0.661186933517456, 0.2172129899263382, 0.01155775971710682, 1.0)
+
+    colorramp_013_cre_5 = colorramp_013.color_ramp.elements.new(0.6625621914863586)
+    colorramp_013_cre_5.alpha = 1.0
+    colorramp_013_cre_5.color = (0.6632872223854065, 0.06897932291030884, 0.01616550423204899, 1.0)
+
+    colorramp_013_cre_6 = colorramp_013.color_ramp.elements.new(0.7015968561172485)
+    colorramp_013_cre_6.alpha = 1.0
+    colorramp_013_cre_6.color = (0.0076522184535861015, 0.0032538867089897394, 0.042310986667871475, 1.0)
+
+    #Fac
+    colorramp_013.inputs[0].default_value = 0.5
+
+    #node ColorRamp.014
+    colorramp_014 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_014.name = "ColorRamp.014"
+    colorramp_014.color_ramp.color_mode = 'RGB'
+    colorramp_014.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_014.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_014.color_ramp.elements.remove(colorramp_014.color_ramp.elements[0])
+    colorramp_014_cre_0 = colorramp_014.color_ramp.elements[0]
+    colorramp_014_cre_0.position = 0.2674199044704437
+    colorramp_014_cre_0.alpha = 1.0
+    colorramp_014_cre_0.color = (0.006995412986725569, 0.013702086172997952, 0.03433981165289879, 1.0)
+
+    colorramp_014_cre_1 = colorramp_014.color_ramp.elements.new(0.5458002090454102)
+    colorramp_014_cre_1.alpha = 1.0
+    colorramp_014_cre_1.color = (0.19120171666145325, 0.23455063998699188, 0.29177066683769226, 1.0)
+
+    colorramp_014_cre_2 = colorramp_014.color_ramp.elements.new(0.6064043641090393)
+    colorramp_014_cre_2.alpha = 1.0
+    colorramp_014_cre_2.color = (0.428690642118454, 0.41254276037216187, 0.39157259464263916, 1.0)
+
+    colorramp_014_cre_3 = colorramp_014.color_ramp.elements.new(0.6384179592132568)
+    colorramp_014_cre_3.alpha = 1.0
+    colorramp_014_cre_3.color = (0.7758224010467529, 0.6375970244407654, 0.5271153450012207, 1.0)
+
+    colorramp_014_cre_4 = colorramp_014.color_ramp.elements.new(0.7074213027954102)
+    colorramp_014_cre_4.alpha = 1.0
+    colorramp_014_cre_4.color = (0.2663555443286896, 0.13911916315555573, 0.1107824444770813, 1.0)
+
+    colorramp_014_cre_5 = colorramp_014.color_ramp.elements.new(0.8353071212768555)
+    colorramp_014_cre_5.alpha = 1.0
+    colorramp_014_cre_5.color = (0.07652953267097473, 0.034123651683330536, 0.025362621992826462, 1.0)
+
+    #Fac
+    colorramp_014.inputs[0].default_value = 0.5
+
+    #node ColorRamp.015
+    colorramp_015 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_015.name = "ColorRamp.015"
+    colorramp_015.color_ramp.color_mode = 'RGB'
+    colorramp_015.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_015.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_015.color_ramp.elements.remove(colorramp_015.color_ramp.elements[0])
+    colorramp_015_cre_0 = colorramp_015.color_ramp.elements[0]
+    colorramp_015_cre_0.position = 0.06574374437332153
+    colorramp_015_cre_0.alpha = 1.0
+    colorramp_015_cre_0.color = (0.05056149885058403, 0.032532788813114166, 0.05299234762787819, 1.0)
+
+    colorramp_015_cre_1 = colorramp_015.color_ramp.elements.new(0.2674199044704437)
+    colorramp_015_cre_1.alpha = 1.0
+    colorramp_015_cre_1.color = (0.08650045096874237, 0.054480284452438354, 0.09084172546863556, 1.0)
+
+    colorramp_015_cre_2 = colorramp_015.color_ramp.elements.new(0.48553645610809326)
+    colorramp_015_cre_2.alpha = 1.0
+    colorramp_015_cre_2.color = (0.3564002215862274, 0.11193244159221649, 0.11953844130039215, 1.0)
+
+    colorramp_015_cre_3 = colorramp_015.color_ramp.elements.new(0.5932216644287109)
+    colorramp_015_cre_3.alpha = 1.0
+    colorramp_015_cre_3.color = (0.8879234194755554, 0.4396572709083557, 0.22696588933467865, 1.0)
+
+    colorramp_015_cre_4 = colorramp_015.color_ramp.elements.new(0.612052321434021)
+    colorramp_015_cre_4.alpha = 1.0
+    colorramp_015_cre_4.color = (0.913098931312561, 0.8307701349258423, 0.7454043626785278, 1.0)
+
+    colorramp_015_cre_5 = colorramp_015.color_ramp.elements.new(0.6283247470855713)
+    colorramp_015_cre_5.alpha = 1.0
+    colorramp_015_cre_5.color = (0.27049776911735535, 0.33716365694999695, 0.5711249709129333, 1.0)
+
+    colorramp_015_cre_6 = colorramp_015.color_ramp.elements.new(0.8109121322631836)
+    colorramp_015_cre_6.alpha = 1.0
+    colorramp_015_cre_6.color = (0.07800736278295517, 0.09601034224033356, 0.15844865143299103, 1.0)
+
+    colorramp_015_cre_7 = colorramp_015.color_ramp.elements.new(0.9774008989334106)
+    colorramp_015_cre_7.alpha = 1.0
+    colorramp_015_cre_7.color = (0.02628001570701599, 0.031658612191677094, 0.049904897809028625, 1.0)
+
+    #Fac
+    colorramp_015.inputs[0].default_value = 0.5
+
+    #node ColorRamp.001
+    colorramp_001 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_001.name = "ColorRamp.001"
+    colorramp_001.color_ramp.color_mode = 'RGB'
+    colorramp_001.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_001.color_ramp.interpolation = 'B_SPLINE'
+
+    #initialize color ramp elements
+    colorramp_001.color_ramp.elements.remove(colorramp_001.color_ramp.elements[0])
+    colorramp_001_cre_0 = colorramp_001.color_ramp.elements[0]
+    colorramp_001_cre_0.position = 0.2964286208152771
+    colorramp_001_cre_0.alpha = 1.0
+    colorramp_001_cre_0.color = (0.02621564082801342, 0.07823058217763901, 0.246707484126091, 1.0)
+
+    colorramp_001_cre_1 = colorramp_001.color_ramp.elements.new(0.38948068022727966)
+    colorramp_001_cre_1.alpha = 1.0
+    colorramp_001_cre_1.color = (0.14702729880809784, 0.010960093699395657, 0.37626221776008606, 1.0)
+
+    colorramp_001_cre_2 = colorramp_001.color_ramp.elements.new(0.39642900228500366)
+    colorramp_001_cre_2.alpha = 1.0
+    colorramp_001_cre_2.color = (1.0, 1.0, 1.0, 1.0)
+
+    colorramp_001_cre_3 = colorramp_001.color_ramp.elements.new(0.4017857015132904)
+    colorramp_001_cre_3.alpha = 1.0
+    colorramp_001_cre_3.color = (0.6678949594497681, 0.010809298604726791, 0.3313828706741333, 1.0)
+
+    colorramp_001_cre_4 = colorramp_001.color_ramp.elements.new(0.4071429371833801)
+    colorramp_001_cre_4.alpha = 1.0
+    colorramp_001_cre_4.color = (0.20354081690311432, 0.0021700735669583082, 0.3762623965740204, 1.0)
+
+    colorramp_001_cre_5 = colorramp_001.color_ramp.elements.new(0.545573890209198)
+    colorramp_001_cre_5.alpha = 1.0
+    colorramp_001_cre_5.color = (0.0, 0.010727239772677422, 0.02863817662000656, 1.0)
+
+    #Fac
+    colorramp_001.inputs[0].default_value = 0.5
+
+    #node ColorRamp.004
+    colorramp_004 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_004.name = "ColorRamp.004"
+    colorramp_004.color_ramp.color_mode = 'RGB'
+    colorramp_004.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_004.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_004.color_ramp.elements.remove(colorramp_004.color_ramp.elements[0])
+    colorramp_004_cre_0 = colorramp_004.color_ramp.elements[0]
+    colorramp_004_cre_0.position = 0.18144679069519043
+    colorramp_004_cre_0.alpha = 1.0
+    colorramp_004_cre_0.color = (0.0, 0.039315223693847656, 1.0, 1.0)
+
+    colorramp_004_cre_1 = colorramp_004.color_ramp.elements.new(0.31526100635528564)
+    colorramp_004_cre_1.alpha = 1.0
+    colorramp_004_cre_1.color = (0.012425859458744526, 0.1917375773191452, 0.24670718610286713, 1.0)
+
+    colorramp_004_cre_2 = colorramp_004.color_ramp.elements.new(0.3330996334552765)
+    colorramp_004_cre_2.alpha = 1.0
+    colorramp_004_cre_2.color = (0.16083396971225739, 0.5261223912239075, 0.0, 1.0)
+
+    colorramp_004_cre_3 = colorramp_004.color_ramp.elements.new(0.5804010033607483)
+    colorramp_004_cre_3.alpha = 1.0
+    colorramp_004_cre_3.color = (0.04655059427022934, 0.3762623965740204, 0.01736190728843212, 1.0)
+
+    colorramp_004_cre_4 = colorramp_004.color_ramp.elements.new(0.6604518294334412)
+    colorramp_004_cre_4.alpha = 1.0
+    colorramp_004_cre_4.color = (0.0, 0.010727239772677422, 0.02863817662000656, 1.0)
+
+    #Fac
+    colorramp_004.inputs[0].default_value = 0.5
+
+    #node ColorRamp.005
+    colorramp_005 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_005.name = "ColorRamp.005"
+    colorramp_005.color_ramp.color_mode = 'RGB'
+    colorramp_005.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_005.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_005.color_ramp.elements.remove(colorramp_005.color_ramp.elements[0])
+    colorramp_005_cre_0 = colorramp_005.color_ramp.elements[0]
+    colorramp_005_cre_0.position = 0.14244775474071503
+    colorramp_005_cre_0.alpha = 1.0
+    colorramp_005_cre_0.color = (0.006512091960757971, 0.022173894569277763, 0.0024282161612063646, 1.0)
+
+    colorramp_005_cre_1 = colorramp_005.color_ramp.elements.new(0.32457295060157776)
+    colorramp_005_cre_1.alpha = 1.0
+    colorramp_005_cre_1.color = (0.0284260381013155, 0.08865559101104736, 0.03433981165289879, 1.0)
+
+    colorramp_005_cre_2 = colorramp_005.color_ramp.elements.new(0.38494083285331726)
+    colorramp_005_cre_2.alpha = 1.0
+    colorramp_005_cre_2.color = (0.06480327248573303, 0.18447501957416534, 0.17464745044708252, 1.0)
+
+    colorramp_005_cre_3 = colorramp_005.color_ramp.elements.new(0.41972869634628296)
+    colorramp_005_cre_3.alpha = 1.0
+    colorramp_005_cre_3.color = (0.26225075125694275, 0.4178851246833801, 0.44520121812820435, 1.0)
+
+    colorramp_005_cre_4 = colorramp_005.color_ramp.elements.new(0.49942153692245483)
+    colorramp_005_cre_4.alpha = 1.0
+    colorramp_005_cre_4.color = (0.49102094769477844, 0.40197786688804626, 0.08228270709514618, 1.0)
+
+    colorramp_005_cre_5 = colorramp_005.color_ramp.elements.new(0.6346509456634521)
+    colorramp_005_cre_5.alpha = 1.0
+    colorramp_005_cre_5.color = (0.0, 0.005658200941979885, 0.022889217361807823, 1.0)
+
+    #Fac
+    colorramp_005.inputs[0].default_value = 0.5
+
+    #node ColorRamp.008
+    colorramp_008 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_008.name = "ColorRamp.008"
+    colorramp_008.color_ramp.color_mode = 'RGB'
+    colorramp_008.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_008.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_008.color_ramp.elements.remove(colorramp_008.color_ramp.elements[0])
+    colorramp_008_cre_0 = colorramp_008.color_ramp.elements[0]
+    colorramp_008_cre_0.position = 0.16093188524246216
+    colorramp_008_cre_0.alpha = 1.0
+    colorramp_008_cre_0.color = (0.108726367354393, 0.11718364804983139, 0.20980603992938995, 1.0)
+
+    colorramp_008_cre_1 = colorramp_008.color_ramp.elements.new(0.18258912861347198)
+    colorramp_008_cre_1.alpha = 1.0
+    colorramp_008_cre_1.color = (1.0, 1.0, 1.0, 1.0)
+
+    colorramp_008_cre_2 = colorramp_008.color_ramp.elements.new(0.20133674144744873)
+    colorramp_008_cre_2.alpha = 1.0
+    colorramp_008_cre_2.color = (0.3472454845905304, 0.37031272053718567, 0.6357159614562988, 1.0)
+
+    colorramp_008_cre_3 = colorramp_008.color_ramp.elements.new(0.2900185286998749)
+    colorramp_008_cre_3.alpha = 1.0
+    colorramp_008_cre_3.color = (0.08933399617671967, 0.10155021399259567, 0.22532886266708374, 1.0)
+
+    colorramp_008_cre_4 = colorramp_008.color_ramp.elements.new(0.4459882378578186)
+    colorramp_008_cre_4.alpha = 1.0
+    colorramp_008_cre_4.color = (0.02475573495030403, 0.02654172107577324, 0.06747017800807953, 1.0)
+
+    colorramp_008_cre_5 = colorramp_008.color_ramp.elements.new(0.49461331963539124)
+    colorramp_008_cre_5.alpha = 1.0
+    colorramp_008_cre_5.color = (0.024324607104063034, 0.02118740975856781, 0.03735305741429329, 1.0)
+
+    colorramp_008_cre_6 = colorramp_008.color_ramp.elements.new(0.5788097381591797)
+    colorramp_008_cre_6.alpha = 1.0
+    colorramp_008_cre_6.color = (0.07279800623655319, 0.08915325254201889, 0.18070943653583527, 1.0)
+
+    colorramp_008_cre_7 = colorramp_008.color_ramp.elements.new(0.6222290992736816)
+    colorramp_008_cre_7.alpha = 1.0
+    colorramp_008_cre_7.color = (0.021052896976470947, 0.01699608564376831, 0.035802438855171204, 1.0)
+
+    #Fac
+    colorramp_008.inputs[0].default_value = 0.5
+
+    #node ColorRamp.010
+    colorramp_010 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_010.name = "ColorRamp.010"
+    colorramp_010.color_ramp.color_mode = 'RGB'
+    colorramp_010.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_010.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_010.color_ramp.elements.remove(colorramp_010.color_ramp.elements[0])
+    colorramp_010_cre_0 = colorramp_010.color_ramp.elements[0]
+    colorramp_010_cre_0.position = 0.08474575728178024
+    colorramp_010_cre_0.alpha = 1.0
+    colorramp_010_cre_0.color = (0.09084172546863556, 0.13286834955215454, 0.25015830993652344, 1.0)
+
+    colorramp_010_cre_1 = colorramp_010.color_ramp.elements.new(0.09416195750236511)
+    colorramp_010_cre_1.alpha = 1.0
+    colorramp_010_cre_1.color = (0.15335120260715485, 0.34879016876220703, 0.2820734977722168, 1.0)
+
+    colorramp_010_cre_2 = colorramp_010.color_ramp.elements.new(0.12429378926753998)
+    colorramp_010_cre_2.alpha = 1.0
+    colorramp_010_cre_2.color = (0.09084172546863556, 0.13286834955215454, 0.25015830993652344, 1.0)
+
+    colorramp_010_cre_3 = colorramp_010.color_ramp.elements.new(0.4610541760921478)
+    colorramp_010_cre_3.alpha = 1.0
+    colorramp_010_cre_3.color = (0.02475573495030403, 0.02654172107577324, 0.06747017800807953, 1.0)
+
+    colorramp_010_cre_4 = colorramp_010.color_ramp.elements.new(0.4875730276107788)
+    colorramp_010_cre_4.alpha = 1.0
+    colorramp_010_cre_4.color = (0.9911022186279297, 0.8713672757148743, 0.47932031750679016, 1.0)
+
+    colorramp_010_cre_5 = colorramp_010.color_ramp.elements.new(0.5205335021018982)
+    colorramp_010_cre_5.alpha = 1.0
+    colorramp_010_cre_5.color = (0.011067485436797142, 0.009151540696620941, 0.01786896400153637, 1.0)
+
+    colorramp_010_cre_6 = colorramp_010.color_ramp.elements.new(0.8072320222854614)
+    colorramp_010_cre_6.alpha = 1.0
+    colorramp_010_cre_6.color = (0.25818291306495667, 0.09758733212947845, 0.04518621414899826, 1.0)
+
+    colorramp_010_cre_7 = colorramp_010.color_ramp.elements.new(0.8616716265678406)
+    colorramp_010_cre_7.alpha = 1.0
+    colorramp_010_cre_7.color = (0.41526296734809875, 0.17210803925991058, 0.005222767125815153, 1.0)
+
+    colorramp_010_cre_8 = colorramp_010.color_ramp.elements.new(0.8840956091880798)
+    colorramp_010_cre_8.alpha = 1.0
+    colorramp_010_cre_8.color = (0.8713672757148743, 0.6172067523002625, 0.16202937066555023, 1.0)
+
+    #Fac
+    colorramp_010.inputs[0].default_value = 0.5
+
+    #node ColorRamp.011
+    colorramp_011 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_011.name = "ColorRamp.011"
+    colorramp_011.color_ramp.color_mode = 'RGB'
+    colorramp_011.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_011.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_011.color_ramp.elements.remove(colorramp_011.color_ramp.elements[0])
+    colorramp_011_cre_0 = colorramp_011.color_ramp.elements[0]
+    colorramp_011_cre_0.position = 0.0
+    colorramp_011_cre_0.alpha = 1.0
+    colorramp_011_cre_0.color = (0.014443845488131046, 0.03189603611826897, 0.03071345016360283, 1.0)
+
+    colorramp_011_cre_1 = colorramp_011.color_ramp.elements.new(0.28967946767807007)
+    colorramp_011_cre_1.alpha = 1.0
+    colorramp_011_cre_1.color = (0.02475573495030403, 0.02654172107577324, 0.06747017800807953, 1.0)
+
+    colorramp_011_cre_2 = colorramp_011.color_ramp.elements.new(0.7457640767097473)
+    colorramp_011_cre_2.alpha = 1.0
+    colorramp_011_cre_2.color = (0.04795798659324646, 0.19461654126644135, 0.07267837971448898, 1.0)
+
+    colorramp_011_cre_3 = colorramp_011.color_ramp.elements.new(0.7871934175491333)
+    colorramp_011_cre_3.alpha = 1.0
+    colorramp_011_cre_3.color = (0.9911022186279297, 0.8713672757148743, 0.47932031750679016, 1.0)
+
+    colorramp_011_cre_4 = colorramp_011.color_ramp.elements.new(0.8430140614509583)
+    colorramp_011_cre_4.alpha = 1.0
+    colorramp_011_cre_4.color = (0.38642948865890503, 0.03181745484471321, 0.016343358904123306, 1.0)
+
+    colorramp_011_cre_5 = colorramp_011.color_ramp.elements.new(0.9275854229927063)
+    colorramp_011_cre_5.alpha = 1.0
+    colorramp_011_cre_5.color = (0.3712378442287445, 0.009101060219109058, 0.020437486469745636, 1.0)
+
+    #Fac
+    colorramp_011.inputs[0].default_value = 0.5
+
+    #node Value
+    value = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value.name = "Value"
+
+    value.outputs[0].default_value = 0.0
+    #node Math.003
+    math_003 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_003.name = "Math.003"
+    math_003.operation = 'DIVIDE'
+    math_003.use_clamp = False
+    #Value_001
+    math_003.inputs[1].default_value = 17.200000762939453
+
+    #node ColorRamp.018
+    colorramp_018 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_018.name = "ColorRamp.018"
+    colorramp_018.color_ramp.color_mode = 'RGB'
+    colorramp_018.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_018.color_ramp.interpolation = 'LINEAR'
+
+    #initialize color ramp elements
+    colorramp_018.color_ramp.elements.remove(colorramp_018.color_ramp.elements[0])
+    colorramp_018_cre_0 = colorramp_018.color_ramp.elements[0]
+    colorramp_018_cre_0.position = 0.42909085750579834
+    colorramp_018_cre_0.alpha = 1.0
+    colorramp_018_cre_0.color = (1.0, 1.0, 1.0, 1.0)
+
+    colorramp_018_cre_1 = colorramp_018.color_ramp.elements.new(0.4618181586265564)
+    colorramp_018_cre_1.alpha = 1.0
+    colorramp_018_cre_1.color = (0.0, 0.0, 0.0, 1.0)
+
+
+    #node Voronoi Texture.001
+    voronoi_texture_001 = _____best_version_so_far.nodes.new("ShaderNodeTexVoronoi")
+    voronoi_texture_001.name = "Voronoi Texture.001"
+    voronoi_texture_001.distance = 'MINKOWSKI'
+    voronoi_texture_001.feature = 'F1'
+    voronoi_texture_001.normalize = False
+    voronoi_texture_001.voronoi_dimensions = '3D'
+    #Scale
+    voronoi_texture_001.inputs[2].default_value = 5.400002479553223
+    #Detail
+    voronoi_texture_001.inputs[3].default_value = 0.0
+    #Roughness
+    voronoi_texture_001.inputs[4].default_value = 0.5
+    #Lacunarity
+    voronoi_texture_001.inputs[5].default_value = 2.0
+    #Randomness
+    voronoi_texture_001.inputs[8].default_value = 0.8199999928474426
+
+    #node Texture Coordinate.005
+    texture_coordinate_005 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_005.name = "Texture Coordinate.005"
+    texture_coordinate_005.from_instancer = False
+
+    #node Mapping.004
+    mapping_004 = _____best_version_so_far.nodes.new("ShaderNodeMapping")
+    mapping_004.name = "Mapping.004"
+    mapping_004.vector_type = 'POINT'
+    #Location
+    mapping_004.inputs[1].default_value = (0.0, 0.0, 0.0)
+    #Rotation
+    mapping_004.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    mapping_004.inputs[3].default_value = (0.7000000476837158, 0.7000000476837158, 0.7000000476837158)
+
+    #node Mix Shader
+    mix_shader = _____best_version_so_far.nodes.new("ShaderNodeMixShader")
+    mix_shader.name = "Mix Shader"
+
+    #node Emission
+    emission = _____best_version_so_far.nodes.new("ShaderNodeEmission")
+    emission.name = "Emission"
+    #Strength
+    emission.inputs[1].default_value = 1.6999998092651367
+
+    #node Material Output
+    material_output = _____best_version_so_far.nodes.new("ShaderNodeOutputMaterial")
+    material_output.name = "Material Output"
+    material_output.is_active_output = True
+    material_output.target = 'ALL'
+    #Displacement
+    material_output.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Thickness
+    material_output.inputs[3].default_value = 0.0
+
+    #node Mix
+    mix = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix.name = "Mix"
+    mix.blend_type = 'MIX'
+    mix.clamp_factor = True
+    mix.clamp_result = False
+    mix.data_type = 'RGBA'
+    mix.factor_mode = 'UNIFORM'
+
+    #node Mix.001
+    mix_001 = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix_001.name = "Mix.001"
+    mix_001.blend_type = 'MIX'
+    mix_001.clamp_factor = True
+    mix_001.clamp_result = False
+    mix_001.data_type = 'RGBA'
+    mix_001.factor_mode = 'UNIFORM'
+
+    #node Mix.004
+    mix_004 = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix_004.name = "Mix.004"
+    mix_004.blend_type = 'MIX'
+    mix_004.clamp_factor = False
+    mix_004.clamp_result = False
+    mix_004.data_type = 'RGBA'
+    mix_004.factor_mode = 'UNIFORM'
+
+    #node Group.002
+    group_002 = _____best_version_so_far.nodes.new("ShaderNodeGroup")
+    group_002.name = "Group.002"
+    group_002.hide = True
+    group_002.node_tree = nodegroup_002
+    #Input_2
+    group_002.inputs[1].default_value = -174.49998474121094
+
+    #node Mapping.002
+    mapping_002 = _____best_version_so_far.nodes.new("ShaderNodeMapping")
+    mapping_002.name = "Mapping.002"
+    mapping_002.vector_type = 'POINT'
+    #Location
+    mapping_002.inputs[1].default_value = (0.0, -9.199999809265137, 0.0)
+    #Rotation
+    mapping_002.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    mapping_002.inputs[3].default_value = (1.2000000476837158, -6.399999618530273, 1.0)
+
+    #node Texture Coordinate.002
+    texture_coordinate_002 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_002.name = "Texture Coordinate.002"
+    texture_coordinate_002.hide = True
+    texture_coordinate_002.from_instancer = False
+
+    #node Texture Coordinate.003
+    texture_coordinate_003 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_003.name = "Texture Coordinate.003"
+    texture_coordinate_003.from_instancer = False
+
+    #node Value.003
+    value_003 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_003.label = "Animate water movement along X"
+    value_003.name = "Value.003"
+    value_003.use_custom_color = True
+    value_003.color = (0.003192668315023184, 0.724276602268219, 1.0)
+
+    value_003.outputs[0].default_value = 0.0
+    #node Math.002
+    math_002_1 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_002_1.name = "Math.002"
+    math_002_1.operation = 'MULTIPLY'
+    math_002_1.use_clamp = False
+    #Value_001
+    math_002_1.inputs[1].default_value = 0.2099999487400055
+
+    #node Combine XYZ
+    combine_xyz = _____best_version_so_far.nodes.new("ShaderNodeCombineXYZ")
+    combine_xyz.name = "Combine XYZ"
+    #Y
+    combine_xyz.inputs[1].default_value = 2.799999713897705
+    #Z
+    combine_xyz.inputs[2].default_value = 0.0
+
+    #node Mapping
+    mapping_2 = _____best_version_so_far.nodes.new("ShaderNodeMapping")
+    mapping_2.name = "Mapping"
+    mapping_2.vector_type = 'POINT'
+    #Rotation
+    mapping_2.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    mapping_2.inputs[3].default_value = (2.0999999046325684, 9.09999942779541, 1.0)
+
+    #node Noise Texture.001
+    noise_texture_001 = _____best_version_so_far.nodes.new("ShaderNodeTexNoise")
+    noise_texture_001.name = "Noise Texture.001"
+    noise_texture_001.noise_dimensions = '4D'
+    noise_texture_001.noise_type = 'FBM'
+    noise_texture_001.normalize = True
+    #Scale
+    noise_texture_001.inputs[2].default_value = 9.799999237060547
+    #Detail
+    noise_texture_001.inputs[3].default_value = 2.0
+    #Roughness
+    noise_texture_001.inputs[4].default_value = 0.5
+    #Lacunarity
+    noise_texture_001.inputs[5].default_value = 2.0
+    #Distortion
+    noise_texture_001.inputs[8].default_value = 0.0
+
+    #node ColorRamp.024
+    colorramp_024 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_024.name = "ColorRamp.024"
+    colorramp_024.hide = True
+    colorramp_024.color_ramp.color_mode = 'RGB'
+    colorramp_024.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_024.color_ramp.interpolation = 'LINEAR'
+
+    #initialize color ramp elements
+    colorramp_024.color_ramp.elements.remove(colorramp_024.color_ramp.elements[0])
+    colorramp_024_cre_0 = colorramp_024.color_ramp.elements[0]
+    colorramp_024_cre_0.position = 0.0
+    colorramp_024_cre_0.alpha = 1.0
+    colorramp_024_cre_0.color = (0.10154885053634644, 0.14027005434036255, 0.40243029594421387, 1.0)
+
+    colorramp_024_cre_1 = colorramp_024.color_ramp.elements.new(1.0)
+    colorramp_024_cre_1.alpha = 1.0
+    colorramp_024_cre_1.color = (0.3715784251689911, 0.5713518857955933, 0.7730287909507751, 1.0)
+
+
+    #node ColorRamp.016
+    colorramp_016 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_016.label = "Water Color Ramp"
+    colorramp_016.name = "ColorRamp.016"
+    colorramp_016.hide = True
+    colorramp_016.color_ramp.color_mode = 'RGB'
+    colorramp_016.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_016.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_016.color_ramp.elements.remove(colorramp_016.color_ramp.elements[0])
+    colorramp_016_cre_0 = colorramp_016.color_ramp.elements[0]
+    colorramp_016_cre_0.position = 0.0037664782721549273
+    colorramp_016_cre_0.alpha = 1.0
+    colorramp_016_cre_0.color = (0.00384090025909245, 0.024370720610022545, 0.03499520570039749, 1.0)
+
+    colorramp_016_cre_1 = colorramp_016.color_ramp.elements.new(0.2532956004142761)
+    colorramp_016_cre_1.alpha = 1.0
+    colorramp_016_cre_1.color = (0.004106506705284119, 0.01755589246749878, 0.028501253575086594, 1.0)
+
+    colorramp_016_cre_2 = colorramp_016.color_ramp.elements.new(0.2669491171836853)
+    colorramp_016_cre_2.alpha = 1.0
+    colorramp_016_cre_2.color = (0.8879234194755554, 0.39157259464263916, 0.06847818195819855, 1.0)
+
+    colorramp_016_cre_3 = colorramp_016.color_ramp.elements.new(0.33258336782455444)
+    colorramp_016_cre_3.alpha = 1.0
+    colorramp_016_cre_3.color = (0.004372113384306431, 0.010741062462329865, 0.022007303312420845, 1.0)
+
+    colorramp_016_cre_4 = colorramp_016.color_ramp.elements.new(0.5909979939460754)
+    colorramp_016_cre_4.alpha = 1.0
+    colorramp_016_cre_4.color = (0.022893132641911507, 0.06461771577596664, 0.24620063602924347, 1.0)
+
+    colorramp_016_cre_5 = colorramp_016.color_ramp.elements.new(0.69868403673172)
+    colorramp_016_cre_5.alpha = 1.0
+    colorramp_016_cre_5.color = (0.029326383024454117, 0.06910908967256546, 0.24519164860248566, 1.0)
+
+    colorramp_016_cre_6 = colorramp_016.color_ramp.elements.new(0.7128071784973145)
+    colorramp_016_cre_6.alpha = 1.0
+    colorramp_016_cre_6.color = (0.12645183503627777, 0.1861279010772705, 0.47278961539268494, 1.0)
+
+    colorramp_016_cre_7 = colorramp_016.color_ramp.elements.new(0.7269303798675537)
+    colorramp_016_cre_7.alpha = 1.0
+    colorramp_016_cre_7.color = (0.44654324650764465, 0.5568646192550659, 0.8516116738319397, 1.0)
+
+    colorramp_016_cre_8 = colorramp_016.color_ramp.elements.new(0.7582695484161377)
+    colorramp_016_cre_8.alpha = 1.0
+    colorramp_016_cre_8.color = (0.00463397242128849, 0.01248026080429554, 0.040273267775774, 1.0)
+
+    colorramp_016_cre_9 = colorramp_016.color_ramp.elements.new(0.8598763346672058)
+    colorramp_016_cre_9.alpha = 1.0
+    colorramp_016_cre_9.color = (0.010640451684594154, 0.011372322216629982, 0.028981199488043785, 1.0)
+
+    colorramp_016_cre_10 = colorramp_016.color_ramp.elements.new(0.9774008989334106)
+    colorramp_016_cre_10.alpha = 1.0
+    colorramp_016_cre_10.color = (0.018083052709698677, 0.052262790501117706, 0.3231203854084015, 1.0)
+
+
+    #node Mix.002
+    mix_002 = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix_002.name = "Mix.002"
+    mix_002.blend_type = 'MIX'
+    mix_002.clamp_factor = True
+    mix_002.clamp_result = False
+    mix_002.data_type = 'RGBA'
+    mix_002.factor_mode = 'UNIFORM'
+
+    #node ColorRamp.022
+    colorramp_022 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_022.name = "ColorRamp.022"
+    colorramp_022.color_ramp.color_mode = 'RGB'
+    colorramp_022.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_022.color_ramp.interpolation = 'CONSTANT'
+
+    #initialize color ramp elements
+    colorramp_022.color_ramp.elements.remove(colorramp_022.color_ramp.elements[0])
+    colorramp_022_cre_0 = colorramp_022.color_ramp.elements[0]
+    colorramp_022_cre_0.position = 0.18186135590076447
+    colorramp_022_cre_0.alpha = 1.0
+    colorramp_022_cre_0.color = (1.0, 1.0, 1.0, 1.0)
+
+    colorramp_022_cre_1 = colorramp_022.color_ramp.elements.new(0.49358558654785156)
+    colorramp_022_cre_1.alpha = 1.0
+    colorramp_022_cre_1.color = (0.7493846416473389, 0.7493846416473389, 0.7493846416473389, 1.0)
+
+    colorramp_022_cre_2 = colorramp_022.color_ramp.elements.new(0.5945954322814941)
+    colorramp_022_cre_2.alpha = 1.0
+    colorramp_022_cre_2.color = (0.012389269657433033, 0.012389269657433033, 0.012389269657433033, 1.0)
+
+
+    #node Combine XYZ.001
+    combine_xyz_001 = _____best_version_so_far.nodes.new("ShaderNodeCombineXYZ")
+    combine_xyz_001.name = "Combine XYZ.001"
+    #X
+    combine_xyz_001.inputs[0].default_value = -2.1000003814697266
+    #Z
+    combine_xyz_001.inputs[2].default_value = 0.0
+
+    #node Math.006
+    math_006_1 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_006_1.name = "Math.006"
+    math_006_1.operation = 'ADD'
+    math_006_1.use_clamp = False
+    #Value
+    math_006_1.inputs[0].default_value = -10.799999237060547
+
+    #node Math.007
+    math_007 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_007.name = "Math.007"
+    math_007.operation = 'MULTIPLY'
+    math_007.use_clamp = False
+    #Value_001
+    math_007.inputs[1].default_value = 10.399999618530273
+
+    #node Value.004
+    value_004 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_004.label = "Animate Rolling Hills"
+    value_004.name = "Value.004"
+
+    value_004.outputs[0].default_value = 0.0
+    #node ColorRamp.025
+    colorramp_025 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_025.name = "ColorRamp.025"
+    colorramp_025.color_ramp.color_mode = 'HSV'
+    colorramp_025.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_025.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_025.color_ramp.elements.remove(colorramp_025.color_ramp.elements[0])
+    colorramp_025_cre_0 = colorramp_025.color_ramp.elements[0]
+    colorramp_025_cre_0.position = 0.31272730231285095
+    colorramp_025_cre_0.alpha = 1.0
+    colorramp_025_cre_0.color = (3.0000014305114746, 2.715068817138672, 2.744396209716797, 1.0)
+
+    colorramp_025_cre_1 = colorramp_025.color_ramp.elements.new(0.4654548764228821)
+    colorramp_025_cre_1.alpha = 5.0
+    colorramp_025_cre_1.color = (6.0, 1.1646559238433838, 0.0, 5.0)
+
+    colorramp_025_cre_2 = colorramp_025.color_ramp.elements.new(0.6745452284812927)
+    colorramp_025_cre_2.alpha = 1.0
+    colorramp_025_cre_2.color = (3.0000014305114746, 0.12476693093776703, 0.06855928897857666, 1.0)
+
+    #Fac
+    colorramp_025.inputs[0].default_value = 0.4854550063610077
+
+    #node Value.006
+    value_006 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_006.name = "Value.006"
+
+    value_006.outputs[0].default_value = 0.0
+    #node Map Range
+    map_range = _____best_version_so_far.nodes.new("ShaderNodeMapRange")
+    map_range.name = "Map Range"
+    map_range.clamp = True
+    map_range.data_type = 'FLOAT'
+    map_range.interpolation_type = 'LINEAR'
+    #From Min
+    map_range.inputs[1].default_value = 0.0
+    #From Max
+    map_range.inputs[2].default_value = 1.0
+    #To Min
+    map_range.inputs[3].default_value = 0.0
+    #To Max
+    map_range.inputs[4].default_value = 1.0
+
+    #node Math.008
+    math_008 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_008.name = "Math.008"
+    math_008.operation = 'ADD'
+    math_008.use_clamp = False
+    #Value_001
+    math_008.inputs[1].default_value = -1.600000262260437
+
+    #node Map Range.001
+    map_range_001 = _____best_version_so_far.nodes.new("ShaderNodeMapRange")
+    map_range_001.name = "Map Range.001"
+    map_range_001.clamp = True
+    map_range_001.data_type = 'FLOAT'
+    map_range_001.interpolation_type = 'LINEAR'
+    #From Min
+    map_range_001.inputs[1].default_value = 0.0
+    #From Max
+    map_range_001.inputs[2].default_value = 1.0
+    #To Min
+    map_range_001.inputs[3].default_value = 0.0
+    #To Max
+    map_range_001.inputs[4].default_value = 1.0
+
+    #node Math.009
+    math_009 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_009.name = "Math.009"
+    math_009.operation = 'ADD'
+    math_009.use_clamp = False
+    #Value_001
+    math_009.inputs[1].default_value = -3.899998664855957
+
+    #node Combine XYZ.003
+    combine_xyz_003 = _____best_version_so_far.nodes.new("ShaderNodeCombineXYZ")
+    combine_xyz_003.name = "Combine XYZ.003"
+    #X
+    combine_xyz_003.inputs[0].default_value = 1.2000000476837158
+    #Z
+    combine_xyz_003.inputs[2].default_value = 0.0
+
+    #node Combine XYZ.002
+    combine_xyz_002 = _____best_version_so_far.nodes.new("ShaderNodeCombineXYZ")
+    combine_xyz_002.name = "Combine XYZ.002"
+    #X
+    combine_xyz_002.inputs[0].default_value = 0.0
+    #Z
+    combine_xyz_002.inputs[2].default_value = 0.0
+
+    #node Texture Coordinate.001
+    texture_coordinate_001 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_001.name = "Texture Coordinate.001"
+    texture_coordinate_001.from_instancer = False
+
+    #node Wave Texture.001
+    wave_texture_001 = _____best_version_so_far.nodes.new("ShaderNodeTexWave")
+    wave_texture_001.name = "Wave Texture.001"
+    wave_texture_001.bands_direction = 'X'
+    wave_texture_001.rings_direction = 'X'
+    wave_texture_001.wave_profile = 'SIN'
+    wave_texture_001.wave_type = 'BANDS'
+    #Vector
+    wave_texture_001.inputs[0].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    wave_texture_001.inputs[1].default_value = 0.40000009536743164
+    #Distortion
+    wave_texture_001.inputs[2].default_value = -0.09999990463256836
+    #Detail
+    wave_texture_001.inputs[3].default_value = 2.0
+    #Detail Scale
+    wave_texture_001.inputs[4].default_value = -0.7000001668930054
+    #Detail Roughness
+    wave_texture_001.inputs[5].default_value = 0.5
+
+    #node Group.001
+    group_001 = _____best_version_so_far.nodes.new("ShaderNodeGroup")
+    group_001.name = "Group.001"
+    group_001.hide = True
+    group_001.node_tree = nodegroup_002
+
+    #node ColorRamp.003
+    colorramp_003 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_003.name = "ColorRamp.003"
+    colorramp_003.color_ramp.color_mode = 'RGB'
+    colorramp_003.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_003.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_003.color_ramp.elements.remove(colorramp_003.color_ramp.elements[0])
+    colorramp_003_cre_0 = colorramp_003.color_ramp.elements[0]
+    colorramp_003_cre_0.position = 0.7214285731315613
+    colorramp_003_cre_0.alpha = 1.0
+    colorramp_003_cre_0.color = (0.0, 0.0, 0.0, 1.0)
+
+    colorramp_003_cre_1 = colorramp_003.color_ramp.elements.new(1.0)
+    colorramp_003_cre_1.alpha = 1.0
+    colorramp_003_cre_1.color = (1.0, 1.0, 1.0, 1.0)
+
+
+    #node Mapping.001
+    mapping_001 = _____best_version_so_far.nodes.new("ShaderNodeMapping")
+    mapping_001.name = "Mapping.001"
+    mapping_001.vector_type = 'POINT'
+    #Rotation
+    mapping_001.inputs[2].default_value = (0.0, 0.0, 0.0)
+
+    #node ColorRamp.023
+    colorramp_023 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_023.label = "Calm Sky Col Ramp 2"
+    colorramp_023.name = "ColorRamp.023"
+    colorramp_023.color_ramp.color_mode = 'RGB'
+    colorramp_023.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_023.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_023.color_ramp.elements.remove(colorramp_023.color_ramp.elements[0])
+    colorramp_023_cre_0 = colorramp_023.color_ramp.elements[0]
+    colorramp_023_cre_0.position = 0.0
+    colorramp_023_cre_0.alpha = 1.0
+    colorramp_023_cre_0.color = (0.005689835175871849, 0.015086236409842968, 0.04990377649664879, 1.0)
+
+    colorramp_023_cre_1 = colorramp_023.color_ramp.elements.new(0.2556895911693573)
+    colorramp_023_cre_1.alpha = 1.0
+    colorramp_023_cre_1.color = (0.006713251117616892, 0.01586545817553997, 0.12388210743665695, 1.0)
+
+    colorramp_023_cre_2 = colorramp_023.color_ramp.elements.new(0.5000471472740173)
+    colorramp_023_cre_2.alpha = 1.0
+    colorramp_023_cre_2.color = (0.00995897687971592, 0.01278615277260542, 0.08847079426050186, 1.0)
+
+    colorramp_023_cre_3 = colorramp_023.color_ramp.elements.new(0.6084981560707092)
+    colorramp_023_cre_3.alpha = 1.0
+    colorramp_023_cre_3.color = (0.03072557970881462, 0.0384502075612545, 0.31803399324417114, 1.0)
+
+    colorramp_023_cre_4 = colorramp_023.color_ramp.elements.new(0.7942308783531189)
+    colorramp_023_cre_4.alpha = 1.0
+    colorramp_023_cre_4.color = (0.061834048479795456, 0.09495680034160614, 0.2941209077835083, 1.0)
+
+    colorramp_023_cre_5 = colorramp_023.color_ramp.elements.new(0.9483385682106018)
+    colorramp_023_cre_5.alpha = 1.0
+    colorramp_023_cre_5.color = (0.0017643074970692396, 0.0, 0.06801506131887436, 1.0)
+
+
+    #node ColorRamp.027
+    colorramp_027 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_027.label = "Calm Sky Col Ramp 2"
+    colorramp_027.name = "ColorRamp.027"
+    colorramp_027.color_ramp.color_mode = 'RGB'
+    colorramp_027.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_027.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_027.color_ramp.elements.remove(colorramp_027.color_ramp.elements[0])
+    colorramp_027_cre_0 = colorramp_027.color_ramp.elements[0]
+    colorramp_027_cre_0.position = 0.0
+    colorramp_027_cre_0.alpha = 1.0
+    colorramp_027_cre_0.color = (0.005689835175871849, 0.015086236409842968, 0.04990377649664879, 1.0)
+
+    colorramp_027_cre_1 = colorramp_027.color_ramp.elements.new(0.2556895911693573)
+    colorramp_027_cre_1.alpha = 1.0
+    colorramp_027_cre_1.color = (0.0, 0.10553006082773209, 0.12388666719198227, 1.0)
+
+    colorramp_027_cre_2 = colorramp_027.color_ramp.elements.new(0.5000471472740173)
+    colorramp_027_cre_2.alpha = 1.0
+    colorramp_027_cre_2.color = (0.00995897687971592, 0.01278615277260542, 0.08847079426050186, 1.0)
+
+    colorramp_027_cre_3 = colorramp_027.color_ramp.elements.new(0.6084981560707092)
+    colorramp_027_cre_3.alpha = 1.0
+    colorramp_027_cre_3.color = (0.04423343390226364, 0.030725570395588875, 0.31803399324417114, 1.0)
+
+    colorramp_027_cre_4 = colorramp_027.color_ramp.elements.new(0.7942308783531189)
+    colorramp_027_cre_4.alpha = 1.0
+    colorramp_027_cre_4.color = (0.18414342403411865, 0.02501618303358555, 0.2941208481788635, 1.0)
+
+    colorramp_027_cre_5 = colorramp_027.color_ramp.elements.new(0.9483385682106018)
+    colorramp_027_cre_5.alpha = 1.0
+    colorramp_027_cre_5.color = (0.0017643074970692396, 0.0, 0.06801506131887436, 1.0)
+
+
+    #node ColorRamp.021
+    colorramp_021 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_021.label = "Ground Col Ramp"
+    colorramp_021.name = "ColorRamp.021"
+    colorramp_021.use_custom_color = True
+    colorramp_021.color = (0.08184821903705597, 0.2513783872127533, 0.08325861394405365)
+    colorramp_021.color_ramp.color_mode = 'RGB'
+    colorramp_021.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_021.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_021.color_ramp.elements.remove(colorramp_021.color_ramp.elements[0])
+    colorramp_021_cre_0 = colorramp_021.color_ramp.elements[0]
+    colorramp_021_cre_0.position = 0.0
+    colorramp_021_cre_0.alpha = 1.0
+    colorramp_021_cre_0.color = (0.010234148241579533, 0.01689039170742035, 0.022009503096342087, 1.0)
+
+    colorramp_021_cre_1 = colorramp_021.color_ramp.elements.new(0.25603026151657104)
+    colorramp_021_cre_1.alpha = 1.0
+    colorramp_021_cre_1.color = (0.014909653924405575, 0.07782841473817825, 0.05386332795023918, 1.0)
+
+    colorramp_021_cre_2 = colorramp_021.color_ramp.elements.new(0.49607425928115845)
+    colorramp_021_cre_2.alpha = 1.0
+    colorramp_021_cre_2.color = (0.0064519173465669155, 0.017971955239772797, 0.027374081313610077, 1.0)
+
+    colorramp_021_cre_3 = colorramp_021.color_ramp.elements.new(0.6099967360496521)
+    colorramp_021_cre_3.alpha = 1.0
+    colorramp_021_cre_3.color = (0.01136771310120821, 0.04549368470907211, 0.026072874665260315, 1.0)
+
+    colorramp_021_cre_4 = colorramp_021.color_ramp.elements.new(0.7892679572105408)
+    colorramp_021_cre_4.alpha = 1.0
+    colorramp_021_cre_4.color = (0.013645082712173462, 0.052736423909664154, 0.013998959213495255, 1.0)
+
+    colorramp_021_cre_5 = colorramp_021.color_ramp.elements.new(0.9139391183853149)
+    colorramp_021_cre_5.alpha = 1.0
+    colorramp_021_cre_5.color = (0.004364441614598036, 0.016820529475808144, 0.015526359900832176, 1.0)
+
+
+    #node Mix.005
+    mix_005 = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix_005.name = "Mix.005"
+    mix_005.blend_type = 'MIX'
+    mix_005.clamp_factor = True
+    mix_005.clamp_result = False
+    mix_005.data_type = 'RGBA'
+    mix_005.factor_mode = 'UNIFORM'
+    #Factor_Float
+    mix_005.inputs[0].default_value = 0.10000000149011612
+
+    #node ColorRamp.028
+    colorramp_028 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_028.label = "Ground Col Ramp"
+    colorramp_028.name = "ColorRamp.028"
+    colorramp_028.use_custom_color = True
+    colorramp_028.color = (0.08184821903705597, 0.2513783872127533, 0.08325861394405365)
+    colorramp_028.color_ramp.color_mode = 'RGB'
+    colorramp_028.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_028.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_028.color_ramp.elements.remove(colorramp_028.color_ramp.elements[0])
+    colorramp_028_cre_0 = colorramp_028.color_ramp.elements[0]
+    colorramp_028_cre_0.position = 0.0
+    colorramp_028_cre_0.alpha = 1.0
+    colorramp_028_cre_0.color = (0.8423262238502502, 0.8872746229171753, 0.0015491152880713344, 1.0)
+
+    colorramp_028_cre_1 = colorramp_028.color_ramp.elements.new(0.31949183344841003)
+    colorramp_028_cre_1.alpha = 1.0
+    colorramp_028_cre_1.color = (0.05074874684214592, 0.22192412614822388, 0.011073662899434566, 1.0)
+
+    colorramp_028_cre_2 = colorramp_028.color_ramp.elements.new(0.5364590287208557)
+    colorramp_028_cre_2.alpha = 1.0
+    colorramp_028_cre_2.color = (0.0064519173465669155, 0.017971955239772797, 0.027374081313610077, 1.0)
+
+    colorramp_028_cre_3 = colorramp_028.color_ramp.elements.new(0.6580738425254822)
+    colorramp_028_cre_3.alpha = 1.0
+    colorramp_028_cre_3.color = (0.01136771310120821, 0.04549368470907211, 0.026072874665260315, 1.0)
+
+    colorramp_028_cre_4 = colorramp_028.color_ramp.elements.new(0.7892679572105408)
+    colorramp_028_cre_4.alpha = 1.0
+    colorramp_028_cre_4.color = (0.05106984078884125, 0.0012600490590557456, 0.13341884315013885, 1.0)
+
+    colorramp_028_cre_5 = colorramp_028.color_ramp.elements.new(0.9139391183853149)
+    colorramp_028_cre_5.alpha = 1.0
+    colorramp_028_cre_5.color = (0.004364441614598036, 0.016820529475808144, 0.015526359900832176, 1.0)
+
+
+    #node Mix.003
+    mix_003 = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix_003.name = "Mix.003"
+    mix_003.blend_type = 'MIX'
+    mix_003.clamp_factor = False
+    mix_003.clamp_result = False
+    mix_003.data_type = 'RGBA'
+    mix_003.factor_mode = 'UNIFORM'
+    #Factor_Float
+    mix_003.inputs[0].default_value = 0.6581632494926453
+
+    #node Emission.001
+    emission_001 = _____best_version_so_far.nodes.new("ShaderNodeEmission")
+    emission_001.name = "Emission.001"
+    #Strength
+    emission_001.inputs[1].default_value = 30.39999771118164
+
+    #node Mapping.003
+    mapping_003 = _____best_version_so_far.nodes.new("ShaderNodeMapping")
+    mapping_003.name = "Mapping.003"
+    mapping_003.vector_type = 'POINT'
+    #Location
+    mapping_003.inputs[1].default_value = (5.199999809265137, -0.4299999177455902, 0.0)
+    #Rotation
+    mapping_003.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    mapping_003.inputs[3].default_value = (1.0, 1.0, 1.0)
+
+    #node Texture Coordinate.004
+    texture_coordinate_004 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_004.name = "Texture Coordinate.004"
+    texture_coordinate_004.from_instancer = False
+
+    #node Group
+    group = _____best_version_so_far.nodes.new("ShaderNodeGroup")
+    group.name = "Group"
+    group.node_tree = circle_
+    #Input_2
+    group.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Input_3
+    group.inputs[3].default_value = (1.0, 1.0, 1.0)
+
+    #node Value.001
+    value_001 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_001.name = "Value.001"
+
+    value_001.outputs[0].default_value = 20.0
+    #node ColorRamp.017
+    colorramp_017 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_017.name = "ColorRamp.017"
+    colorramp_017.color_ramp.color_mode = 'RGB'
+    colorramp_017.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_017.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_017.color_ramp.elements.remove(colorramp_017.color_ramp.elements[0])
+    colorramp_017_cre_0 = colorramp_017.color_ramp.elements[0]
+    colorramp_017_cre_0.position = 0.11171487718820572
+    colorramp_017_cre_0.alpha = 1.0
+    colorramp_017_cre_0.color = (0.009336347691714764, 0.010122914798557758, 0.06845936924219131, 1.0)
+
+    colorramp_017_cre_1 = colorramp_017.color_ramp.elements.new(0.47766590118408203)
+    colorramp_017_cre_1.alpha = 1.0
+    colorramp_017_cre_1.color = (0.021639779210090637, 0.025950131937861443, 0.04050375521183014, 1.0)
+
+    colorramp_017_cre_2 = colorramp_017.color_ramp.elements.new(0.5858622193336487)
+    colorramp_017_cre_2.alpha = 1.0
+    colorramp_017_cre_2.color = (0.031996164470911026, 0.0683939978480339, 0.08279193937778473, 1.0)
+
+    colorramp_017_cre_3 = colorramp_017.color_ramp.elements.new(0.6399024128913879)
+    colorramp_017_cre_3.alpha = 1.0
+    colorramp_017_cre_3.color = (0.01752554625272751, 0.027678195387125015, 0.07828234881162643, 1.0)
+
+    colorramp_017_cre_4 = colorramp_017.color_ramp.elements.new(0.6715384125709534)
+    colorramp_017_cre_4.alpha = 1.0
+    colorramp_017_cre_4.color = (0.033379413187503815, 0.03650436922907829, 0.09198084473609924, 1.0)
+
+    colorramp_017_cre_5 = colorramp_017.color_ramp.elements.new(0.6873820424079895)
+    colorramp_017_cre_5.alpha = 1.0
+    colorramp_017_cre_5.color = (0.05501171946525574, 0.07363789528608322, 0.20459884405136108, 1.0)
+
+    colorramp_017_cre_6 = colorramp_017.color_ramp.elements.new(0.9827125072479248)
+    colorramp_017_cre_6.alpha = 1.0
+    colorramp_017_cre_6.color = (0.06299149990081787, 0.06989096850156784, 0.08610957860946655, 1.0)
+
+
+    #node Checker Texture.001
+    checker_texture_001 = _____best_version_so_far.nodes.new("ShaderNodeTexChecker")
+    checker_texture_001.name = "Checker Texture.001"
+    #Vector
+    checker_texture_001.inputs[0].default_value = (0.0, 0.0, 0.0)
+    #Color1
+    checker_texture_001.inputs[1].default_value = (0.26992252469062805, 0.43492263555526733, 0.7276976704597473, 1.0)
+    #Color2
+    checker_texture_001.inputs[2].default_value = (0.0, 0.0, 0.0, 1.0)
+
+    #node Math.001
+    math_001_1 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_001_1.name = "Math.001"
+    math_001_1.operation = 'MULTIPLY'
+    math_001_1.use_clamp = False
+
+    #node Math
+    math_1 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_1.name = "Math"
+    math_1.operation = 'MULTIPLY'
+    math_1.use_clamp = False
+    #Value_001
+    math_1.inputs[1].default_value = 14.100003242492676
+
+    #node Value.002
+    value_002 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_002.label = "Full Song"
+    value_002.name = "Value.002"
+
+    value_002.outputs[0].default_value = 0.3333333432674408
+    #node Math.005
+    math_005 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_005.name = "Math.005"
+    math_005.operation = 'ADD'
+    math_005.use_clamp = False
+    #Value_001
+    math_005.inputs[1].default_value = 175.0
+
+    #node Math.004
+    math_004_1 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_004_1.name = "Math.004"
+    math_004_1.operation = 'DIVIDE'
+    math_004_1.use_clamp = False
+    #Value_001
+    math_004_1.inputs[1].default_value = 61.30000305175781
+
+    #node Texture Coordinate
+    texture_coordinate = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate.name = "Texture Coordinate"
+    texture_coordinate.from_instancer = False
+
+    #node Noise Texture
+    noise_texture = _____best_version_so_far.nodes.new("ShaderNodeTexNoise")
+    noise_texture.name = "Noise Texture"
+    noise_texture.noise_dimensions = '4D'
+    noise_texture.noise_type = 'FBM'
+    noise_texture.normalize = True
+    #Roughness
+    noise_texture.inputs[4].default_value = 0.0
+    #Lacunarity
+    noise_texture.inputs[5].default_value = 2.0
+    #Distortion
+    noise_texture.inputs[8].default_value = 1.700000286102295
+
+    #node Voronoi Texture
+    voronoi_texture = _____best_version_so_far.nodes.new("ShaderNodeTexVoronoi")
+    voronoi_texture.name = "Voronoi Texture"
+    voronoi_texture.distance = 'EUCLIDEAN'
+    voronoi_texture.feature = 'F1'
+    voronoi_texture.normalize = False
+    voronoi_texture.voronoi_dimensions = '4D'
+    #Vector
+    voronoi_texture.inputs[0].default_value = (0.0, 0.0, 0.0)
+    #Detail
+    voronoi_texture.inputs[3].default_value = 0.0
+    #Roughness
+    voronoi_texture.inputs[4].default_value = 0.5
+    #Lacunarity
+    voronoi_texture.inputs[5].default_value = 2.0
+
+    #node Value.005
+    value_005 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_005.name = "Value.005"
+
+    value_005.outputs[0].default_value = 0.20000000298023224
+    #node Stars.001
+    stars_001 = _____best_version_so_far.nodes.new("NodeFrame")
+    stars_001.label = "Split Stars"
+    stars_001.name = "Stars.001"
+    stars_001.use_custom_color = True
+    stars_001.color = (1.0, 0.6210430860519409, 0.0)
+    stars_001.label_size = 64
+    stars_001.shrink = True
+
+    #node Frame.005
+    frame_005 = _____best_version_so_far.nodes.new("NodeFrame")
+    frame_005.name = "Frame.005"
+    frame_005.use_custom_color = True
+    frame_005.color = (0.11260093003511429, 0.1996947079896927, 0.69441819190979)
+    frame_005.label_size = 20
+    frame_005.shrink = True
+
+    #node Frame.006
+    frame_006 = _____best_version_so_far.nodes.new("NodeFrame")
+    frame_006.label = "split between river"
+    frame_006.name = "Frame.006"
+    frame_006.use_custom_color = True
+    frame_006.color = (0.025998283177614212, 0.017054909840226173, 0.1932952105998993)
+    frame_006.label_size = 20
+    frame_006.shrink = True
+
+    #node Frame.007
+    frame_007 = _____best_version_so_far.nodes.new("NodeFrame")
+    frame_007.name = "Frame.007"
+    frame_007.use_custom_color = True
+    frame_007.color = (0.08063167333602905, 0.22609543800354004, 0.03369423747062683)
+    frame_007.label_size = 20
+    frame_007.shrink = True
+
+    #node Frame.008
+    frame_008 = _____best_version_so_far.nodes.new("NodeFrame")
+    frame_008.name = "Frame.008"
+    frame_008.use_custom_color = True
+    frame_008.color = (0.08466330170631409, 0.02486661821603775, 0.22122696042060852)
+    frame_008.label_size = 20
+    frame_008.shrink = True
+
+    #node Frame.009
+    frame_009 = _____best_version_so_far.nodes.new("NodeFrame")
+    frame_009.label = "MOON"
+    frame_009.name = "Frame.009"
+    frame_009.use_custom_color = True
+    frame_009.color = (0.6787248253822327, 0.8209256529808044, 1.0)
+    frame_009.label_size = 64
+    frame_009.shrink = False
+
+    #node Abstract Base.001
+    abstract_base_001 = _____best_version_so_far.nodes.new("NodeFrame")
+    abstract_base_001.label = "Abstract base"
+    abstract_base_001.name = "Abstract Base.001"
+    abstract_base_001.label_size = 20
+    abstract_base_001.shrink = True
+
+    #node ColorRamp.019
+    colorramp_019 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_019.name = "ColorRamp.019"
+    colorramp_019.color_ramp.color_mode = 'RGB'
+    colorramp_019.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_019.color_ramp.interpolation = 'LINEAR'
+
+    #initialize color ramp elements
+    colorramp_019.color_ramp.elements.remove(colorramp_019.color_ramp.elements[0])
+    colorramp_019_cre_0 = colorramp_019.color_ramp.elements[0]
+    colorramp_019_cre_0.position = 0.42909085750579834
+    colorramp_019_cre_0.alpha = 1.0
+    colorramp_019_cre_0.color = (1.0, 1.0, 1.0, 1.0)
+
+    colorramp_019_cre_1 = colorramp_019.color_ramp.elements.new(0.4618181586265564)
+    colorramp_019_cre_1.alpha = 1.0
+    colorramp_019_cre_1.color = (0.0, 0.0, 0.0, 1.0)
+
+
+    #node Voronoi Texture.002
+    voronoi_texture_002 = _____best_version_so_far.nodes.new("ShaderNodeTexVoronoi")
+    voronoi_texture_002.name = "Voronoi Texture.002"
+    voronoi_texture_002.distance = 'MINKOWSKI'
+    voronoi_texture_002.feature = 'F1'
+    voronoi_texture_002.normalize = False
+    voronoi_texture_002.voronoi_dimensions = '3D'
+    #Scale
+    voronoi_texture_002.inputs[2].default_value = 5.400002479553223
+    #Detail
+    voronoi_texture_002.inputs[3].default_value = 0.0
+    #Roughness
+    voronoi_texture_002.inputs[4].default_value = 0.5
+    #Lacunarity
+    voronoi_texture_002.inputs[5].default_value = 2.0
+    #Randomness
+    voronoi_texture_002.inputs[8].default_value = 0.8199999928474426
+
+    #node Texture Coordinate.006
+    texture_coordinate_006 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_006.name = "Texture Coordinate.006"
+    texture_coordinate_006.from_instancer = False
+
+    #node Mapping.005
+    mapping_005 = _____best_version_so_far.nodes.new("ShaderNodeMapping")
+    mapping_005.name = "Mapping.005"
+    mapping_005.vector_type = 'POINT'
+    #Location
+    mapping_005.inputs[1].default_value = (0.0, 0.0, 0.0)
+    #Rotation
+    mapping_005.inputs[2].default_value = (0.0, 0.0, 11.07213020324707)
+    #Scale
+    mapping_005.inputs[3].default_value = (1.0, 1.0, 1.0)
+
+    #node Emission.002
+    emission_002 = _____best_version_so_far.nodes.new("ShaderNodeEmission")
+    emission_002.name = "Emission.002"
+    #Strength
+    emission_002.inputs[1].default_value = 1.6999998092651367
+
+    #node Mix.006
+    mix_006 = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix_006.name = "Mix.006"
+    mix_006.blend_type = 'MIX'
+    mix_006.clamp_factor = True
+    mix_006.clamp_result = False
+    mix_006.data_type = 'RGBA'
+    mix_006.factor_mode = 'UNIFORM'
+
+    #node Mix.007
+    mix_007 = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix_007.name = "Mix.007"
+    mix_007.blend_type = 'MIX'
+    mix_007.clamp_factor = True
+    mix_007.clamp_result = False
+    mix_007.data_type = 'RGBA'
+    mix_007.factor_mode = 'UNIFORM'
+
+    #node Mix.008
+    mix_008 = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix_008.name = "Mix.008"
+    mix_008.blend_type = 'MIX'
+    mix_008.clamp_factor = False
+    mix_008.clamp_result = False
+    mix_008.data_type = 'RGBA'
+    mix_008.factor_mode = 'UNIFORM'
+
+    #node Group.003
+    group_003 = _____best_version_so_far.nodes.new("ShaderNodeGroup")
+    group_003.name = "Group.003"
+    group_003.hide = True
+    group_003.node_tree = nodegroup_002
+    #Input_2
+    group_003.inputs[1].default_value = -174.49998474121094
+
+    #node Mapping.006
+    mapping_006 = _____best_version_so_far.nodes.new("ShaderNodeMapping")
+    mapping_006.name = "Mapping.006"
+    mapping_006.vector_type = 'POINT'
+    #Location
+    mapping_006.inputs[1].default_value = (0.0, -9.199999809265137, 0.0)
+    #Rotation
+    mapping_006.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    mapping_006.inputs[3].default_value = (1.2000000476837158, -6.399999618530273, 1.0)
+
+    #node Texture Coordinate.007
+    texture_coordinate_007 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_007.name = "Texture Coordinate.007"
+    texture_coordinate_007.hide = True
+    texture_coordinate_007.from_instancer = False
+
+    #node Texture Coordinate.008
+    texture_coordinate_008 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_008.name = "Texture Coordinate.008"
+    texture_coordinate_008.from_instancer = False
+
+    #node Value.007
+    value_007 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_007.label = "Animate water movement along X"
+    value_007.name = "Value.007"
+    value_007.use_custom_color = True
+    value_007.color = (0.003192668315023184, 0.724276602268219, 1.0)
+
+    value_007.outputs[0].default_value = 50.505001068115234
+    #node Math.010
+    math_010 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_010.name = "Math.010"
+    math_010.operation = 'MULTIPLY'
+    math_010.use_clamp = False
+    #Value_001
+    math_010.inputs[1].default_value = 0.2099999487400055
+
+    #node Combine XYZ.004
+    combine_xyz_004 = _____best_version_so_far.nodes.new("ShaderNodeCombineXYZ")
+    combine_xyz_004.name = "Combine XYZ.004"
+    #Y
+    combine_xyz_004.inputs[1].default_value = 2.799999713897705
+    #Z
+    combine_xyz_004.inputs[2].default_value = 0.0
+
+    #node Mapping.007
+    mapping_007 = _____best_version_so_far.nodes.new("ShaderNodeMapping")
+    mapping_007.name = "Mapping.007"
+    mapping_007.vector_type = 'POINT'
+    #Rotation
+    mapping_007.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    mapping_007.inputs[3].default_value = (2.0999999046325684, 9.09999942779541, 1.0)
+
+    #node Noise Texture.002
+    noise_texture_002 = _____best_version_so_far.nodes.new("ShaderNodeTexNoise")
+    noise_texture_002.name = "Noise Texture.002"
+    noise_texture_002.noise_dimensions = '4D'
+    noise_texture_002.noise_type = 'FBM'
+    noise_texture_002.normalize = True
+    #Scale
+    noise_texture_002.inputs[2].default_value = 9.799999237060547
+    #Detail
+    noise_texture_002.inputs[3].default_value = 2.0
+    #Roughness
+    noise_texture_002.inputs[4].default_value = 0.5
+    #Lacunarity
+    noise_texture_002.inputs[5].default_value = 2.0
+    #Distortion
+    noise_texture_002.inputs[8].default_value = 0.0
+
+    #node ColorRamp.029
+    colorramp_029 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_029.name = "ColorRamp.029"
+    colorramp_029.hide = True
+    colorramp_029.color_ramp.color_mode = 'RGB'
+    colorramp_029.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_029.color_ramp.interpolation = 'LINEAR'
+
+    #initialize color ramp elements
+    colorramp_029.color_ramp.elements.remove(colorramp_029.color_ramp.elements[0])
+    colorramp_029_cre_0 = colorramp_029.color_ramp.elements[0]
+    colorramp_029_cre_0.position = 0.0
+    colorramp_029_cre_0.alpha = 1.0
+    colorramp_029_cre_0.color = (0.10154885053634644, 0.14027005434036255, 0.40243029594421387, 1.0)
+
+    colorramp_029_cre_1 = colorramp_029.color_ramp.elements.new(1.0)
+    colorramp_029_cre_1.alpha = 1.0
+    colorramp_029_cre_1.color = (0.3715784251689911, 0.5713518857955933, 0.7730287909507751, 1.0)
+
+
+    #node ColorRamp.030
+    colorramp_030 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_030.label = "Water Color Ramp"
+    colorramp_030.name = "ColorRamp.030"
+    colorramp_030.hide = True
+    colorramp_030.color_ramp.color_mode = 'RGB'
+    colorramp_030.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_030.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_030.color_ramp.elements.remove(colorramp_030.color_ramp.elements[0])
+    colorramp_030_cre_0 = colorramp_030.color_ramp.elements[0]
+    colorramp_030_cre_0.position = 0.0037664782721549273
+    colorramp_030_cre_0.alpha = 1.0
+    colorramp_030_cre_0.color = (0.00384090025909245, 0.024370720610022545, 0.03499520570039749, 1.0)
+
+    colorramp_030_cre_1 = colorramp_030.color_ramp.elements.new(0.2532956004142761)
+    colorramp_030_cre_1.alpha = 1.0
+    colorramp_030_cre_1.color = (0.004106506705284119, 0.01755589246749878, 0.028501253575086594, 1.0)
+
+    colorramp_030_cre_2 = colorramp_030.color_ramp.elements.new(0.2669491171836853)
+    colorramp_030_cre_2.alpha = 1.0
+    colorramp_030_cre_2.color = (0.8879234194755554, 0.39157259464263916, 0.06847818195819855, 1.0)
+
+    colorramp_030_cre_3 = colorramp_030.color_ramp.elements.new(0.33258336782455444)
+    colorramp_030_cre_3.alpha = 1.0
+    colorramp_030_cre_3.color = (0.004372113384306431, 0.010741062462329865, 0.022007303312420845, 1.0)
+
+    colorramp_030_cre_4 = colorramp_030.color_ramp.elements.new(0.5909979939460754)
+    colorramp_030_cre_4.alpha = 1.0
+    colorramp_030_cre_4.color = (0.022893132641911507, 0.06461771577596664, 0.24620063602924347, 1.0)
+
+    colorramp_030_cre_5 = colorramp_030.color_ramp.elements.new(0.69868403673172)
+    colorramp_030_cre_5.alpha = 1.0
+    colorramp_030_cre_5.color = (0.029326383024454117, 0.06910908967256546, 0.24519164860248566, 1.0)
+
+    colorramp_030_cre_6 = colorramp_030.color_ramp.elements.new(0.7128071784973145)
+    colorramp_030_cre_6.alpha = 1.0
+    colorramp_030_cre_6.color = (0.12645183503627777, 0.1861279010772705, 0.47278961539268494, 1.0)
+
+    colorramp_030_cre_7 = colorramp_030.color_ramp.elements.new(0.7269303798675537)
+    colorramp_030_cre_7.alpha = 1.0
+    colorramp_030_cre_7.color = (0.44654324650764465, 0.5568646192550659, 0.8516116738319397, 1.0)
+
+    colorramp_030_cre_8 = colorramp_030.color_ramp.elements.new(0.7582695484161377)
+    colorramp_030_cre_8.alpha = 1.0
+    colorramp_030_cre_8.color = (0.00463397242128849, 0.01248026080429554, 0.040273267775774, 1.0)
+
+    colorramp_030_cre_9 = colorramp_030.color_ramp.elements.new(0.8598763346672058)
+    colorramp_030_cre_9.alpha = 1.0
+    colorramp_030_cre_9.color = (0.010640451684594154, 0.011372322216629982, 0.028981199488043785, 1.0)
+
+    colorramp_030_cre_10 = colorramp_030.color_ramp.elements.new(0.9774008989334106)
+    colorramp_030_cre_10.alpha = 1.0
+    colorramp_030_cre_10.color = (0.018083052709698677, 0.052262790501117706, 0.3231203854084015, 1.0)
+
+
+    #node Mix.009
+    mix_009 = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix_009.name = "Mix.009"
+    mix_009.blend_type = 'MIX'
+    mix_009.clamp_factor = True
+    mix_009.clamp_result = False
+    mix_009.data_type = 'RGBA'
+    mix_009.factor_mode = 'UNIFORM'
+
+    #node ColorRamp.031
+    colorramp_031 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_031.name = "ColorRamp.031"
+    colorramp_031.color_ramp.color_mode = 'RGB'
+    colorramp_031.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_031.color_ramp.interpolation = 'CONSTANT'
+
+    #initialize color ramp elements
+    colorramp_031.color_ramp.elements.remove(colorramp_031.color_ramp.elements[0])
+    colorramp_031_cre_0 = colorramp_031.color_ramp.elements[0]
+    colorramp_031_cre_0.position = 0.18186135590076447
+    colorramp_031_cre_0.alpha = 1.0
+    colorramp_031_cre_0.color = (1.0, 1.0, 1.0, 1.0)
+
+    colorramp_031_cre_1 = colorramp_031.color_ramp.elements.new(0.49358558654785156)
+    colorramp_031_cre_1.alpha = 1.0
+    colorramp_031_cre_1.color = (0.7493846416473389, 0.7493846416473389, 0.7493846416473389, 1.0)
+
+    colorramp_031_cre_2 = colorramp_031.color_ramp.elements.new(0.5945954322814941)
+    colorramp_031_cre_2.alpha = 1.0
+    colorramp_031_cre_2.color = (0.012389269657433033, 0.012389269657433033, 0.012389269657433033, 1.0)
+
+
+    #node Combine XYZ.005
+    combine_xyz_005 = _____best_version_so_far.nodes.new("ShaderNodeCombineXYZ")
+    combine_xyz_005.name = "Combine XYZ.005"
+    #X
+    combine_xyz_005.inputs[0].default_value = -2.1000003814697266
+    #Z
+    combine_xyz_005.inputs[2].default_value = 0.0
+
+    #node Math.011
+    math_011 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_011.name = "Math.011"
+    math_011.operation = 'ADD'
+    math_011.use_clamp = False
+    #Value
+    math_011.inputs[0].default_value = -10.799999237060547
+
+    #node Wave Texture.002
+    wave_texture_002 = _____best_version_so_far.nodes.new("ShaderNodeTexWave")
+    wave_texture_002.name = "Wave Texture.002"
+    wave_texture_002.bands_direction = 'X'
+    wave_texture_002.rings_direction = 'X'
+    wave_texture_002.wave_profile = 'SIN'
+    wave_texture_002.wave_type = 'BANDS'
+    #Vector
+    wave_texture_002.inputs[0].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    wave_texture_002.inputs[1].default_value = 0.4000000059604645
+    #Distortion
+    wave_texture_002.inputs[2].default_value = -0.09999999403953552
+    #Detail
+    wave_texture_002.inputs[3].default_value = 2.0
+    #Detail Scale
+    wave_texture_002.inputs[4].default_value = -0.7000000476837158
+    #Detail Roughness
+    wave_texture_002.inputs[5].default_value = 0.5
+
+    #node Math.012
+    math_012 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_012.name = "Math.012"
+    math_012.operation = 'MULTIPLY'
+    math_012.use_clamp = False
+    #Value_001
+    math_012.inputs[1].default_value = 10.399999618530273
+
+    #node Value.008
+    value_008 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_008.label = "Animate Rolling Hills"
+    value_008.name = "Value.008"
+
+    value_008.outputs[0].default_value = 67.33999633789062
+    #node ColorRamp.032
+    colorramp_032 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_032.name = "ColorRamp.032"
+    colorramp_032.color_ramp.color_mode = 'HSV'
+    colorramp_032.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_032.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_032.color_ramp.elements.remove(colorramp_032.color_ramp.elements[0])
+    colorramp_032_cre_0 = colorramp_032.color_ramp.elements[0]
+    colorramp_032_cre_0.position = 0.31272730231285095
+    colorramp_032_cre_0.alpha = 1.0
+    colorramp_032_cre_0.color = (3.0000014305114746, 2.715068817138672, 2.744396209716797, 1.0)
+
+    colorramp_032_cre_1 = colorramp_032.color_ramp.elements.new(0.4654548764228821)
+    colorramp_032_cre_1.alpha = 5.0
+    colorramp_032_cre_1.color = (6.0, 1.1646559238433838, 0.0, 5.0)
+
+    colorramp_032_cre_2 = colorramp_032.color_ramp.elements.new(0.6745452284812927)
+    colorramp_032_cre_2.alpha = 1.0
+    colorramp_032_cre_2.color = (3.0000014305114746, 0.12476693093776703, 0.06855928897857666, 1.0)
+
+    #Fac
+    colorramp_032.inputs[0].default_value = 0.4854545593261719
+
+    #node Value.009
+    value_009 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_009.name = "Value.009"
+
+    value_009.outputs[0].default_value = 0.5149368047714233
+    #node Map Range.002
+    map_range_002 = _____best_version_so_far.nodes.new("ShaderNodeMapRange")
+    map_range_002.name = "Map Range.002"
+    map_range_002.clamp = True
+    map_range_002.data_type = 'FLOAT'
+    map_range_002.interpolation_type = 'LINEAR'
+    #From Min
+    map_range_002.inputs[1].default_value = 0.0
+    #From Max
+    map_range_002.inputs[2].default_value = 1.0
+    #To Min
+    map_range_002.inputs[3].default_value = 0.0
+    #To Max
+    map_range_002.inputs[4].default_value = 1.0
+
+    #node Math.013
+    math_013 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_013.name = "Math.013"
+    math_013.operation = 'ADD'
+    math_013.use_clamp = False
+    #Value_001
+    math_013.inputs[1].default_value = -1.100000262260437
+
+    #node Map Range.003
+    map_range_003 = _____best_version_so_far.nodes.new("ShaderNodeMapRange")
+    map_range_003.name = "Map Range.003"
+    map_range_003.clamp = True
+    map_range_003.data_type = 'FLOAT'
+    map_range_003.interpolation_type = 'LINEAR'
+    #From Min
+    map_range_003.inputs[1].default_value = 0.0
+    #From Max
+    map_range_003.inputs[2].default_value = 1.0
+    #To Min
+    map_range_003.inputs[3].default_value = 0.0
+    #To Max
+    map_range_003.inputs[4].default_value = 1.0
+
+    #node Math.014
+    math_014 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_014.name = "Math.014"
+    math_014.operation = 'ADD'
+    math_014.use_clamp = False
+    #Value_001
+    math_014.inputs[1].default_value = -3.899998664855957
+
+    #node Combine XYZ.006
+    combine_xyz_006 = _____best_version_so_far.nodes.new("ShaderNodeCombineXYZ")
+    combine_xyz_006.name = "Combine XYZ.006"
+    #X
+    combine_xyz_006.inputs[0].default_value = 1.2000000476837158
+    #Z
+    combine_xyz_006.inputs[2].default_value = 0.0
+
+    #node Combine XYZ.007
+    combine_xyz_007 = _____best_version_so_far.nodes.new("ShaderNodeCombineXYZ")
+    combine_xyz_007.name = "Combine XYZ.007"
+    #X
+    combine_xyz_007.inputs[0].default_value = 0.0
+    #Z
+    combine_xyz_007.inputs[2].default_value = 0.0
+
+    #node Texture Coordinate.009
+    texture_coordinate_009 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_009.name = "Texture Coordinate.009"
+    texture_coordinate_009.from_instancer = False
+
+    #node Wave Texture.003
+    wave_texture_003 = _____best_version_so_far.nodes.new("ShaderNodeTexWave")
+    wave_texture_003.name = "Wave Texture.003"
+    wave_texture_003.bands_direction = 'X'
+    wave_texture_003.rings_direction = 'X'
+    wave_texture_003.wave_profile = 'SIN'
+    wave_texture_003.wave_type = 'BANDS'
+    #Vector
+    wave_texture_003.inputs[0].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    wave_texture_003.inputs[1].default_value = 0.40000009536743164
+    #Distortion
+    wave_texture_003.inputs[2].default_value = 5.800000190734863
+    #Detail
+    wave_texture_003.inputs[3].default_value = 3.5999999046325684
+    #Detail Scale
+    wave_texture_003.inputs[4].default_value = 0.32985618710517883
+    #Detail Roughness
+    wave_texture_003.inputs[5].default_value = 0.596080482006073
+
+    #node Group.004
+    group_004 = _____best_version_so_far.nodes.new("ShaderNodeGroup")
+    group_004.name = "Group.004"
+    group_004.hide = True
+    group_004.node_tree = nodegroup_002
+
+    #node ColorRamp.033
+    colorramp_033 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_033.name = "ColorRamp.033"
+    colorramp_033.color_ramp.color_mode = 'RGB'
+    colorramp_033.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_033.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_033.color_ramp.elements.remove(colorramp_033.color_ramp.elements[0])
+    colorramp_033_cre_0 = colorramp_033.color_ramp.elements[0]
+    colorramp_033_cre_0.position = 0.7214285731315613
+    colorramp_033_cre_0.alpha = 1.0
+    colorramp_033_cre_0.color = (0.0, 0.0, 0.0, 1.0)
+
+    colorramp_033_cre_1 = colorramp_033.color_ramp.elements.new(1.0)
+    colorramp_033_cre_1.alpha = 1.0
+    colorramp_033_cre_1.color = (1.0, 1.0, 1.0, 1.0)
+
+
+    #node Mapping.008
+    mapping_008 = _____best_version_so_far.nodes.new("ShaderNodeMapping")
+    mapping_008.name = "Mapping.008"
+    mapping_008.vector_type = 'POINT'
+    #Rotation
+    mapping_008.inputs[2].default_value = (0.0, 0.0, 0.0)
+
+    #node ColorRamp.034
+    colorramp_034 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_034.label = "Calm Sky Col Ramp 2"
+    colorramp_034.name = "ColorRamp.034"
+    colorramp_034.color_ramp.color_mode = 'RGB'
+    colorramp_034.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_034.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_034.color_ramp.elements.remove(colorramp_034.color_ramp.elements[0])
+    colorramp_034_cre_0 = colorramp_034.color_ramp.elements[0]
+    colorramp_034_cre_0.position = 0.0
+    colorramp_034_cre_0.alpha = 1.0
+    colorramp_034_cre_0.color = (0.005689835175871849, 0.015086236409842968, 0.04990377649664879, 1.0)
+
+    colorramp_034_cre_1 = colorramp_034.color_ramp.elements.new(0.2556895911693573)
+    colorramp_034_cre_1.alpha = 1.0
+    colorramp_034_cre_1.color = (0.006713251117616892, 0.01586545817553997, 0.12388210743665695, 1.0)
+
+    colorramp_034_cre_2 = colorramp_034.color_ramp.elements.new(0.5000471472740173)
+    colorramp_034_cre_2.alpha = 1.0
+    colorramp_034_cre_2.color = (0.00995897687971592, 0.01278615277260542, 0.08847079426050186, 1.0)
+
+    colorramp_034_cre_3 = colorramp_034.color_ramp.elements.new(0.6084981560707092)
+    colorramp_034_cre_3.alpha = 1.0
+    colorramp_034_cre_3.color = (0.03072557970881462, 0.0384502075612545, 0.31803399324417114, 1.0)
+
+    colorramp_034_cre_4 = colorramp_034.color_ramp.elements.new(0.7942308783531189)
+    colorramp_034_cre_4.alpha = 1.0
+    colorramp_034_cre_4.color = (0.061834048479795456, 0.09495680034160614, 0.2941209077835083, 1.0)
+
+    colorramp_034_cre_5 = colorramp_034.color_ramp.elements.new(0.9483385682106018)
+    colorramp_034_cre_5.alpha = 1.0
+    colorramp_034_cre_5.color = (0.0017643074970692396, 0.0, 0.06801506131887436, 1.0)
+
+
+    #node ColorRamp.035
+    colorramp_035 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_035.label = "Calm Sky Col Ramp 2"
+    colorramp_035.name = "ColorRamp.035"
+    colorramp_035.color_ramp.color_mode = 'RGB'
+    colorramp_035.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_035.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_035.color_ramp.elements.remove(colorramp_035.color_ramp.elements[0])
+    colorramp_035_cre_0 = colorramp_035.color_ramp.elements[0]
+    colorramp_035_cre_0.position = 0.0
+    colorramp_035_cre_0.alpha = 1.0
+    colorramp_035_cre_0.color = (0.005689835175871849, 0.015086236409842968, 0.04990377649664879, 1.0)
+
+    colorramp_035_cre_1 = colorramp_035.color_ramp.elements.new(0.2556895911693573)
+    colorramp_035_cre_1.alpha = 1.0
+    colorramp_035_cre_1.color = (0.0, 0.10553006082773209, 0.12388666719198227, 1.0)
+
+    colorramp_035_cre_2 = colorramp_035.color_ramp.elements.new(0.5000471472740173)
+    colorramp_035_cre_2.alpha = 1.0
+    colorramp_035_cre_2.color = (0.00995897687971592, 0.01278615277260542, 0.08847079426050186, 1.0)
+
+    colorramp_035_cre_3 = colorramp_035.color_ramp.elements.new(0.6084981560707092)
+    colorramp_035_cre_3.alpha = 1.0
+    colorramp_035_cre_3.color = (0.04423343390226364, 0.030725570395588875, 0.31803399324417114, 1.0)
+
+    colorramp_035_cre_4 = colorramp_035.color_ramp.elements.new(0.7942308783531189)
+    colorramp_035_cre_4.alpha = 1.0
+    colorramp_035_cre_4.color = (0.18414342403411865, 0.02501618303358555, 0.2941208481788635, 1.0)
+
+    colorramp_035_cre_5 = colorramp_035.color_ramp.elements.new(0.9483385682106018)
+    colorramp_035_cre_5.alpha = 1.0
+    colorramp_035_cre_5.color = (0.0017643074970692396, 0.0, 0.06801506131887436, 1.0)
+
+
+    #node ColorRamp.036
+    colorramp_036 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_036.label = "Ground Col Ramp"
+    colorramp_036.name = "ColorRamp.036"
+    colorramp_036.use_custom_color = True
+    colorramp_036.color = (0.08184821903705597, 0.2513783872127533, 0.08325861394405365)
+    colorramp_036.color_ramp.color_mode = 'RGB'
+    colorramp_036.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_036.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_036.color_ramp.elements.remove(colorramp_036.color_ramp.elements[0])
+    colorramp_036_cre_0 = colorramp_036.color_ramp.elements[0]
+    colorramp_036_cre_0.position = 0.0
+    colorramp_036_cre_0.alpha = 1.0
+    colorramp_036_cre_0.color = (0.010234148241579533, 0.01689039170742035, 0.022009503096342087, 1.0)
+
+    colorramp_036_cre_1 = colorramp_036.color_ramp.elements.new(0.25603026151657104)
+    colorramp_036_cre_1.alpha = 1.0
+    colorramp_036_cre_1.color = (0.014909653924405575, 0.07782841473817825, 0.05386332795023918, 1.0)
+
+    colorramp_036_cre_2 = colorramp_036.color_ramp.elements.new(0.49607425928115845)
+    colorramp_036_cre_2.alpha = 1.0
+    colorramp_036_cre_2.color = (0.0064519173465669155, 0.017971955239772797, 0.027374081313610077, 1.0)
+
+    colorramp_036_cre_3 = colorramp_036.color_ramp.elements.new(0.6099967360496521)
+    colorramp_036_cre_3.alpha = 1.0
+    colorramp_036_cre_3.color = (0.01136771310120821, 0.04549368470907211, 0.026072874665260315, 1.0)
+
+    colorramp_036_cre_4 = colorramp_036.color_ramp.elements.new(0.7892679572105408)
+    colorramp_036_cre_4.alpha = 1.0
+    colorramp_036_cre_4.color = (0.013645082712173462, 0.052736423909664154, 0.013998959213495255, 1.0)
+
+    colorramp_036_cre_5 = colorramp_036.color_ramp.elements.new(0.9139391183853149)
+    colorramp_036_cre_5.alpha = 1.0
+    colorramp_036_cre_5.color = (0.004364441614598036, 0.016820529475808144, 0.015526359900832176, 1.0)
+
+
+    #node Mix.010
+    mix_010 = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix_010.name = "Mix.010"
+    mix_010.blend_type = 'MIX'
+    mix_010.clamp_factor = True
+    mix_010.clamp_result = False
+    mix_010.data_type = 'RGBA'
+    mix_010.factor_mode = 'UNIFORM'
+    #Factor_Float
+    mix_010.inputs[0].default_value = 0.5494792461395264
+
+    #node ColorRamp.037
+    colorramp_037 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_037.label = "Ground Col Ramp"
+    colorramp_037.name = "ColorRamp.037"
+    colorramp_037.use_custom_color = True
+    colorramp_037.color = (0.08184821903705597, 0.2513783872127533, 0.08325861394405365)
+    colorramp_037.color_ramp.color_mode = 'RGB'
+    colorramp_037.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_037.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_037.color_ramp.elements.remove(colorramp_037.color_ramp.elements[0])
+    colorramp_037_cre_0 = colorramp_037.color_ramp.elements[0]
+    colorramp_037_cre_0.position = 0.0
+    colorramp_037_cre_0.alpha = 1.0
+    colorramp_037_cre_0.color = (0.8423262238502502, 0.8872746229171753, 0.0015491152880713344, 1.0)
+
+    colorramp_037_cre_1 = colorramp_037.color_ramp.elements.new(0.31949183344841003)
+    colorramp_037_cre_1.alpha = 1.0
+    colorramp_037_cre_1.color = (0.05074874684214592, 0.22192412614822388, 0.011073662899434566, 1.0)
+
+    colorramp_037_cre_2 = colorramp_037.color_ramp.elements.new(0.5364590287208557)
+    colorramp_037_cre_2.alpha = 1.0
+    colorramp_037_cre_2.color = (0.0064519173465669155, 0.017971955239772797, 0.027374081313610077, 1.0)
+
+    colorramp_037_cre_3 = colorramp_037.color_ramp.elements.new(0.6580738425254822)
+    colorramp_037_cre_3.alpha = 1.0
+    colorramp_037_cre_3.color = (0.01136771310120821, 0.04549368470907211, 0.026072874665260315, 1.0)
+
+    colorramp_037_cre_4 = colorramp_037.color_ramp.elements.new(0.7892679572105408)
+    colorramp_037_cre_4.alpha = 1.0
+    colorramp_037_cre_4.color = (0.05106984078884125, 0.0012600490590557456, 0.13341884315013885, 1.0)
+
+    colorramp_037_cre_5 = colorramp_037.color_ramp.elements.new(0.9139391183853149)
+    colorramp_037_cre_5.alpha = 1.0
+    colorramp_037_cre_5.color = (0.004364441614598036, 0.016820529475808144, 0.015526359900832176, 1.0)
+
+
+    #node Mix.011
+    mix_011 = _____best_version_so_far.nodes.new("ShaderNodeMix")
+    mix_011.name = "Mix.011"
+    mix_011.blend_type = 'MIX'
+    mix_011.clamp_factor = False
+    mix_011.clamp_result = False
+    mix_011.data_type = 'RGBA'
+    mix_011.factor_mode = 'UNIFORM'
+    #Factor_Float
+    mix_011.inputs[0].default_value = 0.7959505319595337
+
+    #node ColorRamp.038
+    colorramp_038 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_038.label = "Ground Col Ramp"
+    colorramp_038.name = "ColorRamp.038"
+    colorramp_038.use_custom_color = True
+    colorramp_038.color = (0.08184821903705597, 0.2513783872127533, 0.08325861394405365)
+    colorramp_038.color_ramp.color_mode = 'RGB'
+    colorramp_038.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_038.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_038.color_ramp.elements.remove(colorramp_038.color_ramp.elements[0])
+    colorramp_038_cre_0 = colorramp_038.color_ramp.elements[0]
+    colorramp_038_cre_0.position = 0.0
+    colorramp_038_cre_0.alpha = 1.0
+    colorramp_038_cre_0.color = (0.010721049271523952, 0.010234148241579533, 0.022009503096342087, 1.0)
+
+    colorramp_038_cre_1 = colorramp_038.color_ramp.elements.new(0.25603026151657104)
+    colorramp_038_cre_1.alpha = 1.0
+    colorramp_038_cre_1.color = (0.04908585920929909, 0.07782923430204391, 0.022165119647979736, 1.0)
+
+    colorramp_038_cre_2 = colorramp_038.color_ramp.elements.new(0.49607425928115845)
+    colorramp_038_cre_2.alpha = 1.0
+    colorramp_038_cre_2.color = (0.007801249623298645, 0.015375112183392048, 0.013872484676539898, 1.0)
+
+    colorramp_038_cre_3 = colorramp_038.color_ramp.elements.new(0.6080736517906189)
+    colorramp_038_cre_3.alpha = 1.0
+    colorramp_038_cre_3.color = (0.01761462166905403, 0.045494258403778076, 0.0154075026512146, 1.0)
+
+    colorramp_038_cre_4 = colorramp_038.color_ramp.elements.new(0.7892679572105408)
+    colorramp_038_cre_4.alpha = 1.0
+    colorramp_038_cre_4.color = (0.013645082712173462, 0.052736423909664154, 0.013998959213495255, 1.0)
+
+    colorramp_038_cre_5 = colorramp_038.color_ramp.elements.new(0.9139391183853149)
+    colorramp_038_cre_5.alpha = 1.0
+    colorramp_038_cre_5.color = (0.0043644411489367485, 0.016820529475808144, 0.008390056900680065, 1.0)
+
+    #Fac
+    colorramp_038.inputs[0].default_value = 0.5
+
+    #node ColorRamp.039
+    colorramp_039 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_039.label = "Ground Col Ramp"
+    colorramp_039.name = "ColorRamp.039"
+    colorramp_039.use_custom_color = True
+    colorramp_039.color = (0.08184821903705597, 0.2513783872127533, 0.08325861394405365)
+    colorramp_039.color_ramp.color_mode = 'RGB'
+    colorramp_039.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_039.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_039.color_ramp.elements.remove(colorramp_039.color_ramp.elements[0])
+    colorramp_039_cre_0 = colorramp_039.color_ramp.elements[0]
+    colorramp_039_cre_0.position = 0.0
+    colorramp_039_cre_0.alpha = 1.0
+    colorramp_039_cre_0.color = (0.010721049271523952, 0.010234148241579533, 0.022009503096342087, 1.0)
+
+    colorramp_039_cre_1 = colorramp_039.color_ramp.elements.new(0.37107419967651367)
+    colorramp_039_cre_1.alpha = 1.0
+    colorramp_039_cre_1.color = (0.004295078571885824, 0.0075829895213246346, 0.006905792281031609, 1.0)
+
+    colorramp_039_cre_2 = colorramp_039.color_ramp.elements.new(0.47307339310646057)
+    colorramp_039_cre_2.alpha = 1.0
+    colorramp_039_cre_2.color = (0.00966604333370924, 0.015938742086291313, 0.012887273915112019, 1.0)
+
+    colorramp_039_cre_3 = colorramp_039.color_ramp.elements.new(0.6469598412513733)
+    colorramp_039_cre_3.alpha = 1.0
+    colorramp_039_cre_3.color = (0.01021080743521452, 0.005745299626141787, 0.023590149357914925, 1.0)
+
+    colorramp_039_cre_4 = colorramp_039.color_ramp.elements.new(0.7250471115112305)
+    colorramp_039_cre_4.alpha = 1.0
+    colorramp_039_cre_4.color = (0.0033610172104090452, 0.0075829895213246346, 0.0028934578876942396, 1.0)
+
+    colorramp_039_cre_5 = colorramp_039.color_ramp.elements.new(0.808468759059906)
+    colorramp_039_cre_5.alpha = 1.0
+    colorramp_039_cre_5.color = (0.019094372168183327, 0.017563147470355034, 0.04027409851551056, 1.0)
+
+    colorramp_039_cre_6 = colorramp_039.color_ramp.elements.new(0.8598763346672058)
+    colorramp_039_cre_6.alpha = 1.0
+    colorramp_039_cre_6.color = (0.004361973609775305, 0.017688918858766556, 0.006734591443091631, 1.0)
+
+    colorramp_039_cre_7 = colorramp_039.color_ramp.elements.new(0.9774008989334106)
+    colorramp_039_cre_7.alpha = 1.0
+    colorramp_039_cre_7.color = (0.011498773470520973, 0.013537298887968063, 0.020299844443798065, 1.0)
+
+    #Fac
+    colorramp_039.inputs[0].default_value = 0.5
+
+    #node Emission.003
+    emission_003 = _____best_version_so_far.nodes.new("ShaderNodeEmission")
+    emission_003.name = "Emission.003"
+    #Strength
+    emission_003.inputs[1].default_value = 30.39999771118164
+
+    #node Mapping.009
+    mapping_009 = _____best_version_so_far.nodes.new("ShaderNodeMapping")
+    mapping_009.name = "Mapping.009"
+    mapping_009.vector_type = 'POINT'
+    #Location
+    mapping_009.inputs[1].default_value = (1.5023634433746338, -0.4299999177455902, 0.0)
+    #Rotation
+    mapping_009.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    mapping_009.inputs[3].default_value = (1.0, 1.0, 1.0)
+
+    #node Texture Coordinate.010
+    texture_coordinate_010 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_010.name = "Texture Coordinate.010"
+    texture_coordinate_010.from_instancer = False
+
+    #node Group.005
+    group_005 = _____best_version_so_far.nodes.new("ShaderNodeGroup")
+    group_005.name = "Group.005"
+    group_005.node_tree = circle_
+    #Input_2
+    group_005.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Input_3
+    group_005.inputs[3].default_value = (1.0, 1.0, 1.0)
+
+    #node Value.010
+    value_010 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_010.name = "Value.010"
+
+    value_010.outputs[0].default_value = 20.767169952392578
+    #node ColorRamp.040
+    colorramp_040 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_040.name = "ColorRamp.040"
+    colorramp_040.color_ramp.color_mode = 'RGB'
+    colorramp_040.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_040.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_040.color_ramp.elements.remove(colorramp_040.color_ramp.elements[0])
+    colorramp_040_cre_0 = colorramp_040.color_ramp.elements[0]
+    colorramp_040_cre_0.position = 0.11171487718820572
+    colorramp_040_cre_0.alpha = 1.0
+    colorramp_040_cre_0.color = (0.009336347691714764, 0.010122914798557758, 0.06845936924219131, 1.0)
+
+    colorramp_040_cre_1 = colorramp_040.color_ramp.elements.new(0.47766590118408203)
+    colorramp_040_cre_1.alpha = 1.0
+    colorramp_040_cre_1.color = (0.021639779210090637, 0.025950131937861443, 0.04050375521183014, 1.0)
+
+    colorramp_040_cre_2 = colorramp_040.color_ramp.elements.new(0.5858622193336487)
+    colorramp_040_cre_2.alpha = 1.0
+    colorramp_040_cre_2.color = (0.031996164470911026, 0.0683939978480339, 0.08279193937778473, 1.0)
+
+    colorramp_040_cre_3 = colorramp_040.color_ramp.elements.new(0.6399024128913879)
+    colorramp_040_cre_3.alpha = 1.0
+    colorramp_040_cre_3.color = (0.01752554625272751, 0.027678195387125015, 0.07828234881162643, 1.0)
+
+    colorramp_040_cre_4 = colorramp_040.color_ramp.elements.new(0.6715384125709534)
+    colorramp_040_cre_4.alpha = 1.0
+    colorramp_040_cre_4.color = (0.033379413187503815, 0.03650436922907829, 0.09198084473609924, 1.0)
+
+    colorramp_040_cre_5 = colorramp_040.color_ramp.elements.new(0.6873820424079895)
+    colorramp_040_cre_5.alpha = 1.0
+    colorramp_040_cre_5.color = (0.05501171946525574, 0.07363789528608322, 0.20459884405136108, 1.0)
+
+    colorramp_040_cre_6 = colorramp_040.color_ramp.elements.new(0.9827125072479248)
+    colorramp_040_cre_6.alpha = 1.0
+    colorramp_040_cre_6.color = (0.06299149990081787, 0.06989096850156784, 0.08610957860946655, 1.0)
+
+
+    #node Checker Texture.002
+    checker_texture_002 = _____best_version_so_far.nodes.new("ShaderNodeTexChecker")
+    checker_texture_002.name = "Checker Texture.002"
+    #Vector
+    checker_texture_002.inputs[0].default_value = (0.0, 0.0, 0.0)
+    #Color1
+    checker_texture_002.inputs[1].default_value = (0.26992252469062805, 0.43492263555526733, 0.7276976704597473, 1.0)
+    #Color2
+    checker_texture_002.inputs[2].default_value = (0.0, 0.0, 0.0, 1.0)
+
+    #node Math.015
+    math_015 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_015.name = "Math.015"
+    math_015.operation = 'MULTIPLY'
+    math_015.use_clamp = False
+
+    #node Math.016
+    math_016 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_016.name = "Math.016"
+    math_016.operation = 'MULTIPLY'
+    math_016.use_clamp = False
+    #Value_001
+    math_016.inputs[1].default_value = 14.100003242492676
+
+    #node Value.011
+    value_011 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_011.label = "Full Song"
+    value_011.name = "Value.011"
+
+    value_011.outputs[0].default_value = 1.3632069826126099
+    #node Math.017
+    math_017 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_017.name = "Math.017"
+    math_017.operation = 'ADD'
+    math_017.use_clamp = False
+    #Value_001
+    math_017.inputs[1].default_value = 175.0
+
+    #node Math.018
+    math_018 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_018.name = "Math.018"
+    math_018.operation = 'DIVIDE'
+    math_018.use_clamp = False
+    #Value_001
+    math_018.inputs[1].default_value = 61.30000305175781
+
+    #node Texture Coordinate.011
+    texture_coordinate_011 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_011.name = "Texture Coordinate.011"
+    texture_coordinate_011.from_instancer = False
+
+    #node Noise Texture.003
+    noise_texture_003 = _____best_version_so_far.nodes.new("ShaderNodeTexNoise")
+    noise_texture_003.name = "Noise Texture.003"
+    noise_texture_003.noise_dimensions = '4D'
+    noise_texture_003.noise_type = 'FBM'
+    noise_texture_003.normalize = True
+    #W
+    noise_texture_003.inputs[1].default_value = 16.399999618530273
+    #Roughness
+    noise_texture_003.inputs[4].default_value = 0.0
+    #Lacunarity
+    noise_texture_003.inputs[5].default_value = 2.0
+    #Distortion
+    noise_texture_003.inputs[8].default_value = 1.700000286102295
+
+    #node Voronoi Texture.003
+    voronoi_texture_003 = _____best_version_so_far.nodes.new("ShaderNodeTexVoronoi")
+    voronoi_texture_003.name = "Voronoi Texture.003"
+    voronoi_texture_003.distance = 'EUCLIDEAN'
+    voronoi_texture_003.feature = 'F1'
+    voronoi_texture_003.normalize = False
+    voronoi_texture_003.voronoi_dimensions = '4D'
+    #Vector
+    voronoi_texture_003.inputs[0].default_value = (0.0, 0.0, 0.0)
+    #Detail
+    voronoi_texture_003.inputs[3].default_value = 0.0
+    #Roughness
+    voronoi_texture_003.inputs[4].default_value = 0.5
+    #Lacunarity
+    voronoi_texture_003.inputs[5].default_value = 2.0
+
+    #node Value.012
+    value_012 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_012.name = "Value.012"
+
+    value_012.outputs[0].default_value = 0.5947057604789734
+    #node Frame.010
+    frame_010 = _____best_version_so_far.nodes.new("NodeFrame")
+    frame_010.name = "Frame.010"
+    frame_010.use_custom_color = True
+    frame_010.color = (0.08063167333602905, 0.22609543800354004, 0.03369423747062683)
+    frame_010.label_size = 20
+    frame_010.shrink = True
+
+    #node Value.013
+    value_013 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_013.label = "Animate Rolling Hills"
+    value_013.name = "Value.013"
+
+    value_013.outputs[0].default_value = 59.53999710083008
+    #node Value.014
+    value_014 = _____best_version_so_far.nodes.new("ShaderNodeValue")
+    value_014.name = "Value.014"
+
+    value_014.outputs[0].default_value = 45.314937591552734
+    #node Map Range.004
+    map_range_004 = _____best_version_so_far.nodes.new("ShaderNodeMapRange")
+    map_range_004.name = "Map Range.004"
+    map_range_004.clamp = True
+    map_range_004.data_type = 'FLOAT'
+    map_range_004.interpolation_type = 'LINEAR'
+    #From Min
+    map_range_004.inputs[1].default_value = 0.0
+    #From Max
+    map_range_004.inputs[2].default_value = 1.0
+    #To Min
+    map_range_004.inputs[3].default_value = 0.0
+    #To Max
+    map_range_004.inputs[4].default_value = 1.0
+
+    #node Math.019
+    math_019 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_019.name = "Math.019"
+    math_019.operation = 'ADD'
+    math_019.use_clamp = False
+    #Value_001
+    math_019.inputs[1].default_value = -0.5
+
+    #node Map Range.005
+    map_range_005 = _____best_version_so_far.nodes.new("ShaderNodeMapRange")
+    map_range_005.name = "Map Range.005"
+    map_range_005.clamp = True
+    map_range_005.data_type = 'FLOAT'
+    map_range_005.interpolation_type = 'LINEAR'
+    #From Min
+    map_range_005.inputs[1].default_value = 0.0
+    #From Max
+    map_range_005.inputs[2].default_value = 1.0
+    #To Min
+    map_range_005.inputs[3].default_value = 0.0
+    #To Max
+    map_range_005.inputs[4].default_value = 1.0
+
+    #node Math.020
+    math_020 = _____best_version_so_far.nodes.new("ShaderNodeMath")
+    math_020.name = "Math.020"
+    math_020.operation = 'ADD'
+    math_020.use_clamp = False
+    #Value_001
+    math_020.inputs[1].default_value = -6.600002288818359
+
+    #node Combine XYZ.008
+    combine_xyz_008 = _____best_version_so_far.nodes.new("ShaderNodeCombineXYZ")
+    combine_xyz_008.name = "Combine XYZ.008"
+    #X
+    combine_xyz_008.inputs[0].default_value = 1.2000000476837158
+    #Z
+    combine_xyz_008.inputs[2].default_value = 0.0
+
+    #node Combine XYZ.009
+    combine_xyz_009 = _____best_version_so_far.nodes.new("ShaderNodeCombineXYZ")
+    combine_xyz_009.name = "Combine XYZ.009"
+    #X
+    combine_xyz_009.inputs[0].default_value = 0.0
+    #Z
+    combine_xyz_009.inputs[2].default_value = 0.0
+
+    #node Texture Coordinate.012
+    texture_coordinate_012 = _____best_version_so_far.nodes.new("ShaderNodeTexCoord")
+    texture_coordinate_012.name = "Texture Coordinate.012"
+    texture_coordinate_012.from_instancer = False
+
+    #node Wave Texture.004
+    wave_texture_004 = _____best_version_so_far.nodes.new("ShaderNodeTexWave")
+    wave_texture_004.name = "Wave Texture.004"
+    wave_texture_004.bands_direction = 'X'
+    wave_texture_004.rings_direction = 'X'
+    wave_texture_004.wave_profile = 'SIN'
+    wave_texture_004.wave_type = 'BANDS'
+    #Vector
+    wave_texture_004.inputs[0].default_value = (0.0, 0.0, 0.0)
+    #Scale
+    wave_texture_004.inputs[1].default_value = -0.8999998569488525
+    #Distortion
+    wave_texture_004.inputs[2].default_value = 0.0
+    #Detail
+    wave_texture_004.inputs[3].default_value = 0.0
+    #Detail Scale
+    wave_texture_004.inputs[4].default_value = 0.0
+    #Detail Roughness
+    wave_texture_004.inputs[5].default_value = 0.0
+
+    #node Group.006
+    group_006 = _____best_version_so_far.nodes.new("ShaderNodeGroup")
+    group_006.name = "Group.006"
+    group_006.node_tree = nodegroup_002
+
+    #node ColorRamp.020
+    colorramp_020 = _____best_version_so_far.nodes.new("ShaderNodeValToRGB")
+    colorramp_020.name = "ColorRamp.020"
+    colorramp_020.color_ramp.color_mode = 'RGB'
+    colorramp_020.color_ramp.hue_interpolation = 'NEAR'
+    colorramp_020.color_ramp.interpolation = 'EASE'
+
+    #initialize color ramp elements
+    colorramp_020.color_ramp.elements.remove(colorramp_020.color_ramp.elements[0])
+    colorramp_020_cre_0 = colorramp_020.color_ramp.elements[0]
+    colorramp_020_cre_0.position = 0.4436361789703369
+    colorramp_020_cre_0.alpha = 1.0
+    colorramp_020_cre_0.color = (0.0, 0.0, 0.0, 1.0)
+
+    colorramp_020_cre_1 = colorramp_020.color_ramp.elements.new(1.0)
+    colorramp_020_cre_1.alpha = 1.0
+    colorramp_020_cre_1.color = (1.0, 1.0, 1.0, 1.0)
+
+
+    #node Mapping.010
+    mapping_010 = _____best_version_so_far.nodes.new("ShaderNodeMapping")
+    mapping_010.name = "Mapping.010"
+    mapping_010.vector_type = 'POINT'
+    #Rotation
+    mapping_010.inputs[2].default_value = (0.0, 0.0, 0.0)
+
+    #node Mix Shader.001
+    mix_shader_001 = _____best_version_so_far.nodes.new("ShaderNodeMixShader")
+    mix_shader_001.name = "Mix Shader.001"
+    #Fac
+    mix_shader_001.inputs[0].default_value = 0.0
+
+    #node Material Output.001
+    material_output_001 = _____best_version_so_far.nodes.new("ShaderNodeOutputMaterial")
+    material_output_001.name = "Material Output.001"
+    material_output_001.is_active_output = False
+    material_output_001.target = 'ALL'
+    #Displacement
+    material_output_001.inputs[2].default_value = (0.0, 0.0, 0.0)
+    #Thickness
+    material_output_001.inputs[3].default_value = 0.0
+
+    #Set parents
+    colorramp_018.parent = stars
+    voronoi_texture_001.parent = stars
+    texture_coordinate_005.parent = stars
+    mapping_004.parent = stars
+    group_002.parent = frame_001
+    mapping_002.parent = frame_001
+    texture_coordinate_002.parent = frame_001
+    texture_coordinate_003.parent = frame_003
+    value_003.parent = frame_003
+    math_002_1.parent = frame_003
+    combine_xyz.parent = frame_003
+    mapping_2.parent = frame_003
+    noise_texture_001.parent = frame_003
+    colorramp_024.parent = frame_003
+    colorramp_016.parent = frame_003
+    mix_002.parent = frame_003
+    colorramp_022.parent = frame_003
+    value_004.parent = frame_002
+    value_006.parent = frame_002
+    map_range.parent = frame_002
+    math_008.parent = frame_002
+    map_range_001.parent = frame_002
+    math_009.parent = frame_002
+    combine_xyz_003.parent = frame_002
+    combine_xyz_002.parent = frame_002
+    texture_coordinate_001.parent = frame_002
+    wave_texture_001.parent = frame_002
+    group_001.parent = frame_002
+    colorramp_003.parent = frame_002
+    mapping_001.parent = frame_002
+    colorramp_023.parent = frame
+    colorramp_027.parent = frame
+    emission_001.parent = frame_004
+    mapping_003.parent = frame_004
+    texture_coordinate_004.parent = frame_004
+    group.parent = frame_004
+    value_001.parent = frame_004
+    colorramp_017.parent = frame_004
+    checker_texture_001.parent = abstract_base
+    math_001_1.parent = abstract_base
+    math_1.parent = abstract_base
+    value_002.parent = abstract_base
+    math_005.parent = abstract_base
+    math_004_1.parent = abstract_base
+    texture_coordinate.parent = abstract_base
+    noise_texture.parent = abstract_base
+    voronoi_texture.parent = abstract_base
+    value_005.parent = stars
+    colorramp_019.parent = stars_001
+    voronoi_texture_002.parent = stars_001
+    group_003.parent = frame_005
+    mapping_006.parent = frame_005
+    texture_coordinate_007.parent = frame_005
+    texture_coordinate_008.parent = frame_006
+    value_007.parent = frame_006
+    math_010.parent = frame_006
+    combine_xyz_004.parent = frame_006
+    mapping_007.parent = frame_006
+    noise_texture_002.parent = frame_006
+    colorramp_029.parent = frame_006
+    colorramp_030.parent = frame_006
+    mix_009.parent = frame_006
+    colorramp_031.parent = frame_006
+    combine_xyz_006.parent = frame_007
+    combine_xyz_007.parent = frame_007
+    texture_coordinate_009.parent = frame_007
+    wave_texture_003.parent = frame_007
+    group_004.parent = frame_007
+    colorramp_033.parent = frame_007
+    mapping_008.parent = frame_007
+    colorramp_034.parent = frame_008
+    colorramp_035.parent = frame_008
+    emission_003.parent = frame_009
+    mapping_009.parent = frame_009
+    texture_coordinate_010.parent = frame_009
+    group_005.parent = frame_009
+    value_010.parent = frame_009
+    colorramp_040.parent = frame_009
+    checker_texture_002.parent = abstract_base_001
+    math_015.parent = abstract_base_001
+    math_016.parent = abstract_base_001
+    value_011.parent = abstract_base_001
+    math_017.parent = abstract_base_001
+    math_018.parent = abstract_base_001
+    texture_coordinate_011.parent = abstract_base_001
+    noise_texture_003.parent = abstract_base_001
+    voronoi_texture_003.parent = abstract_base_001
+    value_013.parent = frame_010
+    value_014.parent = frame_010
+    map_range_004.parent = frame_010
+    math_019.parent = frame_010
+    map_range_005.parent = frame_010
+    math_020.parent = frame_010
+    combine_xyz_008.parent = frame_010
+    combine_xyz_009.parent = frame_010
+    texture_coordinate_012.parent = frame_010
+    wave_texture_004.parent = frame_010
+    group_006.parent = frame_010
+    colorramp_020.parent = frame_010
+    mapping_010.parent = frame_010
+
+    #Set locations
+    stars.location = (3548.29248046875, 1310.384765625)
+    frame_001.location = (7019.79443359375, 211.17041015625)
+    frame_003.location = (6180.2177734375, -399.2908630371094)
+    frame_002.location = (3309.95947265625, 2305.038818359375)
+    frame.location = (4870.42431640625, 1250.213623046875)
+    frame_004.location = (7489.625, 2125.42041015625)
+    abstract_base.location = (2020.6910400390625, 59.31108093261719)
+    colorramp_007.location = (53.40351486206055, -2644.850830078125)
+    colorramp_006.location = (58.099021911621094, -2874.707763671875)
+    colorramp_009.location = (59.5068359375, -2411.248779296875)
+    colorramp_012.location = (-405.09454345703125, -2419.234619140625)
+    colorramp_013.location = (-852.7008056640625, -2411.995849609375)
+    colorramp_014.location = (-413.1034240722656, -2642.530029296875)
+    colorramp_015.location = (-870.2169799804688, -2655.75146484375)
+    colorramp_001.location = (518.9080200195312, -2414.76806640625)
+    colorramp_004.location = (518.9080200195312, -2637.039306640625)
+    colorramp_005.location = (514.9227294921875, -2888.629638671875)
+    colorramp_008.location = (970.9142456054688, -2644.73193359375)
+    colorramp_010.location = (978.6619262695312, -2426.195556640625)
+    colorramp_011.location = (983.7122802734375, -2886.447998046875)
+    value.location = (341.888671875, -374.8443298339844)
+    math_003.location = (561.6707153320312, -343.06591796875)
+    colorramp_018.location = (-440.8514404296875, -121.9912109375)
+    voronoi_texture_001.location = (-665.5380859375, -79.06201171875)
+    texture_coordinate_005.location = (-1093.61181640625, -61.312255859375)
+    mapping_004.location = (-909.1728515625, -22.4498291015625)
+    mix_shader.location = (9615.2978515625, 1949.617431640625)
+    emission.location = (7989.32275390625, 1778.366943359375)
+    material_output.location = (9987.34765625, 2046.243408203125)
+    mix.location = (7744.90087890625, 1801.3333740234375)
+    mix_001.location = (7015.4521484375, 268.01727294921875)
+    mix_004.location = (7353.6025390625, 1582.272216796875)
+    group_002.location = (-253.18310546875, -107.95944213867188)
+    mapping_002.location = (-254.4580078125, -183.42489624023438)
+    texture_coordinate_002.location = (-411.85205078125, -263.1698913574219)
+    texture_coordinate_003.location = (-995.2402954101562, 98.22337341308594)
+    value_003.location = (-1005.2798461914062, -158.97740173339844)
+    math_002_1.location = (-784.2319946289062, -77.3268051147461)
+    combine_xyz.location = (-582.49755859375, -11.720901489257812)
+    mapping_2.location = (-389.3822021484375, 30.407318115234375)
+    noise_texture_001.location = (-182.892822265625, -14.839385986328125)
+    colorramp_024.location = (-386.224365234375, -314.78765869140625)
+    colorramp_016.location = (-336.37847900390625, -363.1701965332031)
+    mix_002.location = (18.3369140625, 496.4596252441406)
+    colorramp_022.location = (-369.8614501953125, 330.33465576171875)
+    combine_xyz_001.location = (6266.36279296875, 2662.355224609375)
+    math_006_1.location = (6087.796875, 2659.052490234375)
+    math_007.location = (5867.85546875, 2603.681884765625)
+    value_004.location = (-728.493408203125, -394.9083251953125)
+    colorramp_025.location = (6761.07275390625, 1323.596923828125)
+    value_006.location = (-1423.1700439453125, -172.60498046875)
+    map_range.location = (-1183.95556640625, 33.209228515625)
+    math_008.location = (-1019.681396484375, 16.142822265625)
+    map_range_001.location = (-1180.001220703125, -222.5244140625)
+    math_009.location = (-1032.951171875, -274.0616455078125)
+    combine_xyz_003.location = (-736.0439453125, -190.4208984375)
+    combine_xyz_002.location = (-735.3408203125, -49.246337890625)
+    texture_coordinate_001.location = (-745.555908203125, 215.628662109375)
+    wave_texture_001.location = (-519.44580078125, -167.661376953125)
+    group_001.location = (-373.651123046875, -51.63916015625)
+    colorramp_003.location = (-48.56787109375, 90.677490234375)
+    mapping_001.location = (-550.7135009765625, 84.4193115234375)
+    colorramp_023.location = (-110.57644653320312, -75.52923583984375)
+    colorramp_027.location = (-44.416046142578125, -300.63470458984375)
+    colorramp_021.location = (4726.53271484375, 629.0780029296875)
+    mix_005.location = (6007.9609375, 735.9651489257812)
+    colorramp_028.location = (5256.4833984375, 575.80615234375)
+    mix_003.location = (5523.60009765625, 1097.1507568359375)
+    emission_001.location = (23.384765625, -58.1138916015625)
+    mapping_003.location = (-246.80859375, 403.824951171875)
+    texture_coordinate_004.location = (-500.60302734375, 417.58575439453125)
+    group.location = (209.71435546875, 452.576171875)
+    value_001.location = (-56.89990234375, 166.226318359375)
+    colorramp_017.location = (-483.2691650390625, 16.24169921875)
+    checker_texture_001.location = (-137.09715270996094, 30.631988525390625)
+    math_001_1.location = (-324.664794921875, 5.7164306640625)
+    math_1.location = (-189.68968200683594, -173.3567657470703)
+    value_002.location = (-1099.6185302734375, -117.03472900390625)
+    math_005.location = (-929.484619140625, -69.48660278320312)
+    math_004_1.location = (-750.9741821289062, -62.63542175292969)
+    texture_coordinate.location = (-792.603759765625, -321.3978271484375)
+    noise_texture.location = (-538.512939453125, -105.17559814453125)
+    voronoi_texture.location = (42.09423828125, 54.069549560546875)
+    value_005.location = (-1142.208251953125, -383.531005859375)
+    stars_001.location = (-2857.024658203125, 2826.474853515625)
+    frame_005.location = (-2489.99462890625, 1895.74609375)
+    frame_006.location = (-3580.3447265625, 548.430419921875)
+    frame_007.location = (-4222.28271484375, 2852.95849609375)
+    frame_008.location = (-4891.13818359375, 2198.93505859375)
+    frame_009.location = (-2270.93701171875, 3073.14208984375)
+    abstract_base_001.location = (-5491.05322265625, 1594.032958984375)
+    colorramp_019.location = (-440.8514404296875, -121.9912109375)
+    voronoi_texture_002.location = (-665.5380859375, -79.06201171875)
+    texture_coordinate_006.location = (-3766.60107421875, 3206.22607421875)
+    mapping_005.location = (-3582.16259765625, 3245.088134765625)
+    emission_002.location = (-1953.0133056640625, 2435.9052734375)
+    mix_006.location = (-2113.163330078125, 2125.48583984375)
+    mix_007.location = (-2605.03125, 1931.130126953125)
+    mix_008.location = (-2406.960205078125, 2529.99365234375)
+    group_003.location = (-253.18310546875, -107.95944213867188)
+    mapping_006.location = (-254.4580078125, -183.42489624023438)
+    texture_coordinate_007.location = (-411.85205078125, -263.1698913574219)
+    texture_coordinate_008.location = (-995.2402954101562, 98.22337341308594)
+    value_007.location = (-1005.2798461914062, -158.97740173339844)
+    math_010.location = (-784.2319946289062, -77.3268051147461)
+    combine_xyz_004.location = (-582.49755859375, -11.720901489257812)
+    mapping_007.location = (-389.3822021484375, 30.407318115234375)
+    noise_texture_002.location = (-182.892822265625, -14.839385986328125)
+    colorramp_029.location = (-386.224365234375, -314.78765869140625)
+    colorramp_030.location = (-336.37847900390625, -363.1701965332031)
+    mix_009.location = (18.3369140625, 496.4596252441406)
+    colorramp_031.location = (-369.8614501953125, 330.33465576171875)
+    combine_xyz_005.location = (-3494.19921875, 3610.07666015625)
+    math_011.location = (-3672.765625, 3606.77392578125)
+    wave_texture_002.location = (-5319.26025390625, 2382.483642578125)
+    math_012.location = (-3892.70703125, 3551.403076171875)
+    value_008.location = (-5516.283203125, 2181.357666015625)
+    colorramp_032.location = (-2999.489501953125, 2271.318359375)
+    value_009.location = (-5744.92822265625, 2772.276123046875)
+    map_range_002.location = (-5494.23046875, 2883.29443359375)
+    math_013.location = (-5329.9560546875, 2866.228515625)
+    map_range_003.location = (-5504.6298828125, 2627.56103515625)
+    math_014.location = (-5340.35546875, 2610.494873046875)
+    combine_xyz_006.location = (-736.0439453125, -190.4208984375)
+    combine_xyz_007.location = (-715.24560546875, -49.246337890625)
+    texture_coordinate_009.location = (-883.3506469726562, 138.0684814453125)
+    wave_texture_003.location = (-387.3927001953125, -159.0438232421875)
+    group_004.location = (-221.5030517578125, -129.1995849609375)
+    colorramp_033.location = (-68.7041015625, 40.94091796875)
+    mapping_008.location = (-550.7135009765625, 84.4193115234375)
+    colorramp_034.location = (-110.57644653320312, -75.52923583984375)
+    colorramp_035.location = (-44.416046142578125, -300.63470458984375)
+    colorramp_036.location = (-5034.02978515625, 1576.7994384765625)
+    mix_010.location = (-3752.6015625, 1683.6865234375)
+    colorramp_037.location = (-4504.07958984375, 1523.527587890625)
+    mix_011.location = (-4236.96240234375, 2044.872314453125)
+    colorramp_038.location = (-5260.93310546875, 942.8089599609375)
+    colorramp_039.location = (-5264.1162109375, 988.3626708984375)
+    emission_003.location = (23.384765625, -58.1138916015625)
+    mapping_009.location = (-246.80859375, 403.824951171875)
+    texture_coordinate_010.location = (-500.60302734375, 417.58575439453125)
+    group_005.location = (209.71435546875, 452.576171875)
+    value_010.location = (-56.89990234375, 166.226318359375)
+    colorramp_040.location = (-483.2691650390625, 16.24169921875)
+    checker_texture_002.location = (-137.09715270996094, 30.631988525390625)
+    math_015.location = (-324.664794921875, 5.7164306640625)
+    math_016.location = (-189.68968200683594, -173.3567657470703)
+    value_011.location = (-1099.6185302734375, -117.03472900390625)
+    math_017.location = (-929.484619140625, -69.48660278320312)
+    math_018.location = (-750.9741821289062, -62.63542175292969)
+    texture_coordinate_011.location = (-792.603759765625, -321.3978271484375)
+    noise_texture_003.location = (-538.512939453125, -105.17559814453125)
+    voronoi_texture_003.location = (42.09423828125, 54.069549560546875)
+    value_012.location = (-3743.682861328125, 2543.51025390625)
+    frame_010.location = (12188.1123046875, 3313.328857421875)
+    value_013.location = (-728.493408203125, -394.9083251953125)
+    value_014.location = (-1423.1700439453125, -172.60498046875)
+    map_range_004.location = (-1183.95556640625, 33.209228515625)
+    math_019.location = (-1014.4150390625, 17.462158203125)
+    map_range_005.location = (-1180.001220703125, -222.5244140625)
+    math_020.location = (-976.7763671875, -233.8896484375)
+    combine_xyz_008.location = (-736.0439453125, -190.4208984375)
+    combine_xyz_009.location = (-735.3408203125, -49.246337890625)
+    texture_coordinate_012.location = (-745.555908203125, 215.628662109375)
+    wave_texture_004.location = (-563.9814453125, -227.113037109375)
+    group_006.location = (-373.651123046875, -51.63916015625)
+    colorramp_020.location = (-176.4111328125, 6.066162109375)
+    mapping_010.location = (-550.7135009765625, 84.4193115234375)
+    mix_shader_001.location = (12455.013671875, 3243.96533203125)
+    material_output_001.location = (10483.3505859375, 2336.87939453125)
+
+    #Set dimensions
+    stars.width, stars.height = 998.76904296875, 558.0000610351562
+    frame_001.width, frame_001.height = 356.0, 470.61541748046875
+    frame_003.width, frame_003.height = 1221.23095703125, 951.4615478515625
+    frame_002.width, frame_002.height = 1672.0, 741.5384521484375
+    frame.width, frame.height = 559.7001953125, 478.769287109375
+    frame_004.width, frame_004.height = 949.09423828125, 834.83056640625
+    abstract_base.width, abstract_base.height = 1336.1771240234375, 666.6923828125
+    colorramp_007.width, colorramp_007.height = 436.6232604980469, 100.0
+    colorramp_006.width, colorramp_006.height = 436.6232604980469, 100.0
+    colorramp_009.width, colorramp_009.height = 436.6232604980469, 100.0
+    colorramp_012.width, colorramp_012.height = 436.6232604980469, 100.0
+    colorramp_013.width, colorramp_013.height = 436.6232604980469, 100.0
+    colorramp_014.width, colorramp_014.height = 436.6232604980469, 100.0
+    colorramp_015.width, colorramp_015.height = 436.6232604980469, 100.0
+    colorramp_001.width, colorramp_001.height = 436.6232604980469, 100.0
+    colorramp_004.width, colorramp_004.height = 436.6232604980469, 100.0
+    colorramp_005.width, colorramp_005.height = 436.6232604980469, 100.0
+    colorramp_008.width, colorramp_008.height = 436.6232604980469, 100.0
+    colorramp_010.width, colorramp_010.height = 436.6232604980469, 100.0
+    colorramp_011.width, colorramp_011.height = 436.6232604980469, 100.0
+    value.width, value.height = 140.0, 100.0
+    math_003.width, math_003.height = 140.0, 100.0
+    colorramp_018.width, colorramp_018.height = 240.0, 100.0
+    voronoi_texture_001.width, voronoi_texture_001.height = 140.0, 100.0
+    texture_coordinate_005.width, texture_coordinate_005.height = 140.0, 100.0
+    mapping_004.width, mapping_004.height = 140.0, 100.0
+    mix_shader.width, mix_shader.height = 140.0, 100.0
+    emission.width, emission.height = 140.0, 100.0
+    material_output.width, material_output.height = 194.67803955078125, 100.0
+    mix.width, mix.height = 140.0, 100.0
+    mix_001.width, mix_001.height = 140.0, 100.0
+    mix_004.width, mix_004.height = 140.0, 100.0
+    group_002.width, group_002.height = 140.0, 100.0
+    mapping_002.width, mapping_002.height = 140.0, 100.0
+    texture_coordinate_002.width, texture_coordinate_002.height = 140.0, 100.0
+    texture_coordinate_003.width, texture_coordinate_003.height = 140.0, 100.0
+    value_003.width, value_003.height = 140.0, 100.0
+    math_002_1.width, math_002_1.height = 140.0, 100.0
+    combine_xyz.width, combine_xyz.height = 140.0, 100.0
+    mapping_2.width, mapping_2.height = 140.0, 100.0
+    noise_texture_001.width, noise_texture_001.height = 140.0, 100.0
+    colorramp_024.width, colorramp_024.height = 240.0, 100.0
+    colorramp_016.width, colorramp_016.height = 436.6232604980469, 100.0
+    mix_002.width, mix_002.height = 140.0, 100.0
+    colorramp_022.width, colorramp_022.height = 240.0, 100.0
+    combine_xyz_001.width, combine_xyz_001.height = 140.0, 100.0
+    math_006_1.width, math_006_1.height = 140.0, 100.0
+    math_007.width, math_007.height = 140.0, 100.0
+    value_004.width, value_004.height = 140.0, 100.0
+    colorramp_025.width, colorramp_025.height = 240.0, 100.0
+    value_006.width, value_006.height = 140.0, 100.0
+    map_range.width, map_range.height = 140.0, 100.0
+    math_008.width, math_008.height = 140.0, 100.0
+    map_range_001.width, map_range_001.height = 140.0, 100.0
+    math_009.width, math_009.height = 140.0, 100.0
+    combine_xyz_003.width, combine_xyz_003.height = 140.0, 100.0
+    combine_xyz_002.width, combine_xyz_002.height = 140.0, 100.0
+    texture_coordinate_001.width, texture_coordinate_001.height = 140.0, 100.0
+    wave_texture_001.width, wave_texture_001.height = 150.0, 100.0
+    group_001.width, group_001.height = 140.0, 100.0
+    colorramp_003.width, colorramp_003.height = 240.0, 100.0
+    mapping_001.width, mapping_001.height = 140.0, 100.0
+    colorramp_023.width, colorramp_023.height = 436.6232604980469, 100.0
+    colorramp_027.width, colorramp_027.height = 436.6232604980469, 100.0
+    colorramp_021.width, colorramp_021.height = 436.6232604980469, 100.0
+    mix_005.width, mix_005.height = 140.0, 100.0
+    colorramp_028.width, colorramp_028.height = 436.6232604980469, 100.0
+    mix_003.width, mix_003.height = 140.0, 100.0
+    emission_001.width, emission_001.height = 140.0, 100.0
+    mapping_003.width, mapping_003.height = 140.0, 100.0
+    texture_coordinate_004.width, texture_coordinate_004.height = 140.0, 100.0
+    group.width, group.height = 140.0, 100.0
+    value_001.width, value_001.height = 140.0, 100.0
+    colorramp_017.width, colorramp_017.height = 436.6232604980469, 100.0
+    checker_texture_001.width, checker_texture_001.height = 140.0, 100.0
+    math_001_1.width, math_001_1.height = 140.0, 100.0
+    math_1.width, math_1.height = 140.0, 100.0
+    value_002.width, value_002.height = 140.0, 100.0
+    math_005.width, math_005.height = 140.0, 100.0
+    math_004_1.width, math_004_1.height = 140.0, 100.0
+    texture_coordinate.width, texture_coordinate.height = 140.0, 100.0
+    noise_texture.width, noise_texture.height = 140.0, 100.0
+    voronoi_texture.width, voronoi_texture.height = 137.407958984375, 100.0
+    value_005.width, value_005.height = 140.0, 100.0
+    stars_001.width, stars_001.height = 521.84619140625, 462.615478515625
+    frame_005.width, frame_005.height = 356.0, 471.84619140625
+    frame_006.width, frame_006.height = 1221.230712890625, 951.4614868164062
+    frame_007.width, frame_007.height = 1112.0, 645.538330078125
+    frame_008.width, frame_008.height = 560.3154296875, 478.7691650390625
+    frame_009.width, frame_009.height = 949.104736328125, 834.8544921875
+    abstract_base_001.width, abstract_base_001.height = 1336.17724609375, 670.3846435546875
+    colorramp_019.width, colorramp_019.height = 240.0, 100.0
+    voronoi_texture_002.width, voronoi_texture_002.height = 140.0, 100.0
+    texture_coordinate_006.width, texture_coordinate_006.height = 140.0, 100.0
+    mapping_005.width, mapping_005.height = 140.0, 100.0
+    emission_002.width, emission_002.height = 140.0, 100.0
+    mix_006.width, mix_006.height = 140.0, 100.0
+    mix_007.width, mix_007.height = 140.0, 100.0
+    mix_008.width, mix_008.height = 140.0, 100.0
+    group_003.width, group_003.height = 140.0, 100.0
+    mapping_006.width, mapping_006.height = 140.0, 100.0
+    texture_coordinate_007.width, texture_coordinate_007.height = 140.0, 100.0
+    texture_coordinate_008.width, texture_coordinate_008.height = 140.0, 100.0
+    value_007.width, value_007.height = 140.0, 100.0
+    math_010.width, math_010.height = 140.0, 100.0
+    combine_xyz_004.width, combine_xyz_004.height = 140.0, 100.0
+    mapping_007.width, mapping_007.height = 140.0, 100.0
+    noise_texture_002.width, noise_texture_002.height = 140.0, 100.0
+    colorramp_029.width, colorramp_029.height = 240.0, 100.0
+    colorramp_030.width, colorramp_030.height = 436.6232604980469, 100.0
+    mix_009.width, mix_009.height = 140.0, 100.0
+    colorramp_031.width, colorramp_031.height = 240.0, 100.0
+    combine_xyz_005.width, combine_xyz_005.height = 140.0, 100.0
+    math_011.width, math_011.height = 140.0, 100.0
+    wave_texture_002.width, wave_texture_002.height = 150.0, 100.0
+    math_012.width, math_012.height = 140.0, 100.0
+    value_008.width, value_008.height = 140.0, 100.0
+    colorramp_032.width, colorramp_032.height = 240.0, 100.0
+    value_009.width, value_009.height = 140.0, 100.0
+    map_range_002.width, map_range_002.height = 140.0, 100.0
+    math_013.width, math_013.height = 140.0, 100.0
+    map_range_003.width, map_range_003.height = 140.0, 100.0
+    math_014.width, math_014.height = 140.0, 100.0
+    combine_xyz_006.width, combine_xyz_006.height = 140.0, 100.0
+    combine_xyz_007.width, combine_xyz_007.height = 140.0, 100.0
+    texture_coordinate_009.width, texture_coordinate_009.height = 140.0, 100.0
+    wave_texture_003.width, wave_texture_003.height = 150.0, 100.0
+    group_004.width, group_004.height = 140.0, 100.0
+    colorramp_033.width, colorramp_033.height = 240.0, 100.0
+    mapping_008.width, mapping_008.height = 140.0, 100.0
+    colorramp_034.width, colorramp_034.height = 436.6232604980469, 100.0
+    colorramp_035.width, colorramp_035.height = 436.6232604980469, 100.0
+    colorramp_036.width, colorramp_036.height = 436.6232604980469, 100.0
+    mix_010.width, mix_010.height = 140.0, 100.0
+    colorramp_037.width, colorramp_037.height = 436.6232604980469, 100.0
+    mix_011.width, mix_011.height = 140.0, 100.0
+    colorramp_038.width, colorramp_038.height = 436.6232604980469, 100.0
+    colorramp_039.width, colorramp_039.height = 436.6232604980469, 100.0
+    emission_003.width, emission_003.height = 140.0, 100.0
+    mapping_009.width, mapping_009.height = 140.0, 100.0
+    texture_coordinate_010.width, texture_coordinate_010.height = 140.0, 100.0
+    group_005.width, group_005.height = 140.0, 100.0
+    value_010.width, value_010.height = 140.0, 100.0
+    colorramp_040.width, colorramp_040.height = 436.6232604980469, 100.0
+    checker_texture_002.width, checker_texture_002.height = 140.0, 100.0
+    math_015.width, math_015.height = 140.0, 100.0
+    math_016.width, math_016.height = 140.0, 100.0
+    value_011.width, value_011.height = 140.0, 100.0
+    math_017.width, math_017.height = 140.0, 100.0
+    math_018.width, math_018.height = 140.0, 100.0
+    texture_coordinate_011.width, texture_coordinate_011.height = 140.0, 100.0
+    noise_texture_003.width, noise_texture_003.height = 140.0, 100.0
+    voronoi_texture_003.width, voronoi_texture_003.height = 137.407958984375, 100.0
+    value_012.width, value_012.height = 140.0, 100.0
+    frame_010.width, frame_010.height = 1544.0, 792.0
+    value_013.width, value_013.height = 140.0, 100.0
+    value_014.width, value_014.height = 140.0, 100.0
+    map_range_004.width, map_range_004.height = 140.0, 100.0
+    math_019.width, math_019.height = 140.0, 100.0
+    map_range_005.width, map_range_005.height = 140.0, 100.0
+    math_020.width, math_020.height = 140.0, 100.0
+    combine_xyz_008.width, combine_xyz_008.height = 140.0, 100.0
+    combine_xyz_009.width, combine_xyz_009.height = 140.0, 100.0
+    texture_coordinate_012.width, texture_coordinate_012.height = 140.0, 100.0
+    wave_texture_004.width, wave_texture_004.height = 247.3195343017578, 100.0
+    group_006.width, group_006.height = 140.0, 100.0
+    colorramp_020.width, colorramp_020.height = 240.0, 100.0
+    mapping_010.width, mapping_010.height = 140.0, 100.0
+    mix_shader_001.width, mix_shader_001.height = 140.0, 100.0
+    material_output_001.width, material_output_001.height = 700.0, 100.0
+
+    #initialize _____best_version_so_far links
+    #noise_texture.Fac -> math_001_1.Value
+    _____best_version_so_far.links.new(noise_texture.outputs[0], math_001_1.inputs[0])
+    #texture_coordinate.Object -> noise_texture.Vector
+    _____best_version_so_far.links.new(texture_coordinate.outputs[3], noise_texture.inputs[0])
+    #noise_texture.Fac -> math_001_1.Value
+    _____best_version_so_far.links.new(noise_texture.outputs[0], math_001_1.inputs[1])
+    #texture_coordinate.Object -> noise_texture.Detail
+    _____best_version_so_far.links.new(texture_coordinate.outputs[3], noise_texture.inputs[3])
+    #math_001_1.Value -> checker_texture_001.Scale
+    _____best_version_so_far.links.new(math_001_1.outputs[0], checker_texture_001.inputs[3])
+    #checker_texture_001.Fac -> voronoi_texture.Randomness
+    _____best_version_so_far.links.new(checker_texture_001.outputs[1], voronoi_texture.inputs[8])
+    #math_1.Value -> voronoi_texture.Scale
+    _____best_version_so_far.links.new(math_1.outputs[0], voronoi_texture.inputs[2])
+    #noise_texture.Fac -> math_1.Value
+    _____best_version_so_far.links.new(noise_texture.outputs[0], math_1.inputs[0])
+    #colorramp_003.Color -> mix.Factor
+    _____best_version_so_far.links.new(colorramp_003.outputs[0], mix.inputs[0])
+    #math_004_1.Value -> noise_texture.Scale
+    _____best_version_so_far.links.new(math_004_1.outputs[0], noise_texture.inputs[2])
+    #math_005.Value -> math_004_1.Value
+    _____best_version_so_far.links.new(math_005.outputs[0], math_004_1.inputs[0])
+    #value_002.Value -> math_005.Value
+    _____best_version_so_far.links.new(value_002.outputs[0], math_005.inputs[0])
+    #wave_texture_001.Fac -> group_001.Connect to wave texture here
+    _____best_version_so_far.links.new(wave_texture_001.outputs[1], group_001.inputs[1])
+    #texture_coordinate_001.Object -> mapping_001.Vector
+    _____best_version_so_far.links.new(texture_coordinate_001.outputs[3], mapping_001.inputs[0])
+    #mapping_001.Vector -> group_001.Vector
+    _____best_version_so_far.links.new(mapping_001.outputs[0], group_001.inputs[0])
+    #group_001.Value -> colorramp_003.Fac
+    _____best_version_so_far.links.new(group_001.outputs[0], colorramp_003.inputs[0])
+    #voronoi_texture.Color -> colorramp_016.Fac
+    _____best_version_so_far.links.new(voronoi_texture.outputs[1], colorramp_016.inputs[0])
+    #texture_coordinate_002.Object -> mapping_002.Vector
+    _____best_version_so_far.links.new(texture_coordinate_002.outputs[3], mapping_002.inputs[0])
+    #mapping_002.Vector -> group_002.Vector
+    _____best_version_so_far.links.new(mapping_002.outputs[0], group_002.inputs[0])
+    #group_002.Value -> mix_001.Factor
+    _____best_version_so_far.links.new(group_002.outputs[0], mix_001.inputs[0])
+    #mix_002.Result -> mix_001.A
+    _____best_version_so_far.links.new(mix_002.outputs[2], mix_001.inputs[6])
+    #mix_001.Result -> mix.A
+    _____best_version_so_far.links.new(mix_001.outputs[2], mix.inputs[6])
+    #noise_texture_001.Fac -> colorramp_022.Fac
+    _____best_version_so_far.links.new(noise_texture_001.outputs[0], colorramp_022.inputs[0])
+    #mapping_2.Vector -> noise_texture_001.Vector
+    _____best_version_so_far.links.new(mapping_2.outputs[0], noise_texture_001.inputs[0])
+    #texture_coordinate_003.Generated -> mapping_2.Vector
+    _____best_version_so_far.links.new(texture_coordinate_003.outputs[0], mapping_2.inputs[0])
+    #combine_xyz.Vector -> mapping_2.Location
+    _____best_version_so_far.links.new(combine_xyz.outputs[0], mapping_2.inputs[1])
+    #math_002_1.Value -> noise_texture_001.W
+    _____best_version_so_far.links.new(math_002_1.outputs[0], noise_texture_001.inputs[1])
+    #value_003.Value -> math_002_1.Value
+    _____best_version_so_far.links.new(value_003.outputs[0], math_002_1.inputs[0])
+    #colorramp_022.Color -> mix_002.Factor
+    _____best_version_so_far.links.new(colorramp_022.outputs[0], mix_002.inputs[0])
+    #colorramp_024.Color -> mix_002.A
+    _____best_version_so_far.links.new(colorramp_024.outputs[0], mix_002.inputs[6])
+    #voronoi_texture.Color -> colorramp_024.Fac
+    _____best_version_so_far.links.new(voronoi_texture.outputs[1], colorramp_024.inputs[0])
+    #value_004.Value -> wave_texture_001.Phase Offset
+    _____best_version_so_far.links.new(value_004.outputs[0], wave_texture_001.inputs[6])
+    #math_003.Value -> noise_texture.W
+    _____best_version_so_far.links.new(math_003.outputs[0], noise_texture.inputs[1])
+    #checker_texture_001.Fac -> voronoi_texture.W
+    _____best_version_so_far.links.new(checker_texture_001.outputs[1], voronoi_texture.inputs[1])
+    #math_002_1.Value -> combine_xyz.X
+    _____best_version_so_far.links.new(math_002_1.outputs[0], combine_xyz.inputs[0])
+    #mapping_003.Vector -> group.Vector
+    _____best_version_so_far.links.new(mapping_003.outputs[0], group.inputs[0])
+    #texture_coordinate_004.Object -> mapping_003.Vector
+    _____best_version_so_far.links.new(texture_coordinate_004.outputs[3], mapping_003.inputs[0])
+    #emission.Emission -> mix_shader.Shader
+    _____best_version_so_far.links.new(emission.outputs[0], mix_shader.inputs[1])
+    #group.Color -> mix_shader.Fac
+    _____best_version_so_far.links.new(group.outputs[0], mix_shader.inputs[0])
+    #mix.Result -> emission.Color
+    _____best_version_so_far.links.new(mix.outputs[2], emission.inputs[0])
+    #colorramp_017.Color -> emission_001.Color
+    _____best_version_so_far.links.new(colorramp_017.outputs[0], emission_001.inputs[0])
+    #emission_001.Emission -> mix_shader.Shader
+    _____best_version_so_far.links.new(emission_001.outputs[0], mix_shader.inputs[2])
+    #voronoi_texture_001.Distance -> colorramp_018.Fac
+    _____best_version_so_far.links.new(voronoi_texture_001.outputs[0], colorramp_018.inputs[0])
+    #value.Value -> math_003.Value
+    _____best_version_so_far.links.new(value.outputs[0], math_003.inputs[0])
+    #value_001.Value -> group.Circle Size
+    _____best_version_so_far.links.new(value_001.outputs[0], group.inputs[4])
+    #mix_004.Result -> mix.B
+    _____best_version_so_far.links.new(mix_004.outputs[2], mix.inputs[7])
+    #mix_003.Result -> mix_002.B
+    _____best_version_so_far.links.new(mix_003.outputs[2], mix_002.inputs[7])
+    #mix_003.Result -> mix_004.A
+    _____best_version_so_far.links.new(mix_003.outputs[2], mix_004.inputs[6])
+    #colorramp_025.Color -> mix_004.B
+    _____best_version_so_far.links.new(colorramp_025.outputs[0], mix_004.inputs[7])
+    #colorramp_018.Color -> mix_004.Factor
+    _____best_version_so_far.links.new(colorramp_018.outputs[0], mix_004.inputs[0])
+    #mapping_004.Vector -> voronoi_texture_001.Vector
+    _____best_version_so_far.links.new(mapping_004.outputs[0], voronoi_texture_001.inputs[0])
+    #texture_coordinate_005.Object -> mapping_004.Vector
+    _____best_version_so_far.links.new(texture_coordinate_005.outputs[3], mapping_004.inputs[0])
+    #voronoi_texture.Color -> colorramp_021.Fac
+    _____best_version_so_far.links.new(voronoi_texture.outputs[1], colorramp_021.inputs[0])
+    #colorramp_023.Color -> mix_003.A
+    _____best_version_so_far.links.new(colorramp_023.outputs[0], mix_003.inputs[6])
+    #voronoi_texture.Color -> colorramp_023.Fac
+    _____best_version_so_far.links.new(voronoi_texture.outputs[1], colorramp_023.inputs[0])
+    #combine_xyz_001.Vector -> group.Circle Location
+    _____best_version_so_far.links.new(combine_xyz_001.outputs[0], group.inputs[1])
+    #math_006_1.Value -> combine_xyz_001.Y
+    _____best_version_so_far.links.new(math_006_1.outputs[0], combine_xyz_001.inputs[1])
+    #math_007.Value -> math_006_1.Value
+    _____best_version_so_far.links.new(math_007.outputs[0], math_006_1.inputs[1])
+    #colorramp_003.Color -> math_007.Value
+    _____best_version_so_far.links.new(colorramp_003.outputs[0], math_007.inputs[0])
+    #combine_xyz_002.Vector -> mapping_001.Location
+    _____best_version_so_far.links.new(combine_xyz_002.outputs[0], mapping_001.inputs[1])
+    #math_008.Value -> combine_xyz_002.Y
+    _____best_version_so_far.links.new(math_008.outputs[0], combine_xyz_002.inputs[1])
+    #value_006.Value -> map_range.Value
+    _____best_version_so_far.links.new(value_006.outputs[0], map_range.inputs[0])
+    #map_range.Result -> math_008.Value
+    _____best_version_so_far.links.new(map_range.outputs[0], math_008.inputs[0])
+    #map_range_001.Result -> math_009.Value
+    _____best_version_so_far.links.new(map_range_001.outputs[0], math_009.inputs[0])
+    #value_006.Value -> map_range_001.Value
+    _____best_version_so_far.links.new(value_006.outputs[0], map_range_001.inputs[0])
+    #combine_xyz_003.Vector -> mapping_001.Scale
+    _____best_version_so_far.links.new(combine_xyz_003.outputs[0], mapping_001.inputs[3])
+    #math_009.Value -> combine_xyz_003.Y
+    _____best_version_so_far.links.new(math_009.outputs[0], combine_xyz_003.inputs[1])
+    #mix_005.Result -> mix_001.B
+    _____best_version_so_far.links.new(mix_005.outputs[2], mix_001.inputs[7])
+    #voronoi_texture.Color -> colorramp_027.Fac
+    _____best_version_so_far.links.new(voronoi_texture.outputs[1], colorramp_027.inputs[0])
+    #colorramp_027.Color -> mix_003.B
+    _____best_version_so_far.links.new(colorramp_027.outputs[0], mix_003.inputs[7])
+    #voronoi_texture.Color -> colorramp_028.Fac
+    _____best_version_so_far.links.new(voronoi_texture.outputs[1], colorramp_028.inputs[0])
+    #colorramp_021.Color -> mix_005.A
+    _____best_version_so_far.links.new(colorramp_021.outputs[0], mix_005.inputs[6])
+    #colorramp_028.Color -> mix_005.B
+    _____best_version_so_far.links.new(colorramp_028.outputs[0], mix_005.inputs[7])
+    #voronoi_texture.Color -> colorramp_017.Fac
+    _____best_version_so_far.links.new(voronoi_texture.outputs[1], colorramp_017.inputs[0])
+    #noise_texture_003.Fac -> math_015.Value
+    _____best_version_so_far.links.new(noise_texture_003.outputs[0], math_015.inputs[0])
+    #texture_coordinate_011.Object -> noise_texture_003.Vector
+    _____best_version_so_far.links.new(texture_coordinate_011.outputs[3], noise_texture_003.inputs[0])
+    #noise_texture_003.Fac -> math_015.Value
+    _____best_version_so_far.links.new(noise_texture_003.outputs[0], math_015.inputs[1])
+    #texture_coordinate_011.Object -> noise_texture_003.Detail
+    _____best_version_so_far.links.new(texture_coordinate_011.outputs[3], noise_texture_003.inputs[3])
+    #math_015.Value -> checker_texture_002.Scale
+    _____best_version_so_far.links.new(math_015.outputs[0], checker_texture_002.inputs[3])
+    #checker_texture_002.Fac -> voronoi_texture_003.Randomness
+    _____best_version_so_far.links.new(checker_texture_002.outputs[1], voronoi_texture_003.inputs[8])
+    #math_016.Value -> voronoi_texture_003.Scale
+    _____best_version_so_far.links.new(math_016.outputs[0], voronoi_texture_003.inputs[2])
+    #noise_texture_003.Fac -> math_016.Value
+    _____best_version_so_far.links.new(noise_texture_003.outputs[0], math_016.inputs[0])
+    #colorramp_033.Color -> mix_006.Factor
+    _____best_version_so_far.links.new(colorramp_033.outputs[0], mix_006.inputs[0])
+    #math_018.Value -> noise_texture_003.Scale
+    _____best_version_so_far.links.new(math_018.outputs[0], noise_texture_003.inputs[2])
+    #math_017.Value -> math_018.Value
+    _____best_version_so_far.links.new(math_017.outputs[0], math_018.inputs[0])
+    #value_011.Value -> math_017.Value
+    _____best_version_so_far.links.new(value_011.outputs[0], math_017.inputs[0])
+    #wave_texture_003.Fac -> group_004.Connect to wave texture here
+    _____best_version_so_far.links.new(wave_texture_003.outputs[1], group_004.inputs[1])
+    #texture_coordinate_009.Object -> mapping_008.Vector
+    _____best_version_so_far.links.new(texture_coordinate_009.outputs[3], mapping_008.inputs[0])
+    #mapping_008.Vector -> group_004.Vector
+    _____best_version_so_far.links.new(mapping_008.outputs[0], group_004.inputs[0])
+    #group_004.Value -> colorramp_033.Fac
+    _____best_version_so_far.links.new(group_004.outputs[0], colorramp_033.inputs[0])
+    #voronoi_texture_003.Color -> colorramp_030.Fac
+    _____best_version_so_far.links.new(voronoi_texture_003.outputs[1], colorramp_030.inputs[0])
+    #texture_coordinate_007.Object -> mapping_006.Vector
+    _____best_version_so_far.links.new(texture_coordinate_007.outputs[3], mapping_006.inputs[0])
+    #mapping_006.Vector -> group_003.Vector
+    _____best_version_so_far.links.new(mapping_006.outputs[0], group_003.inputs[0])
+    #group_003.Value -> mix_007.Factor
+    _____best_version_so_far.links.new(group_003.outputs[0], mix_007.inputs[0])
+    #mix_009.Result -> mix_007.A
+    _____best_version_so_far.links.new(mix_009.outputs[2], mix_007.inputs[6])
+    #mix_007.Result -> mix_006.A
+    _____best_version_so_far.links.new(mix_007.outputs[2], mix_006.inputs[6])
+    #noise_texture_002.Fac -> colorramp_031.Fac
+    _____best_version_so_far.links.new(noise_texture_002.outputs[0], colorramp_031.inputs[0])
+    #mapping_007.Vector -> noise_texture_002.Vector
+    _____best_version_so_far.links.new(mapping_007.outputs[0], noise_texture_002.inputs[0])
+    #texture_coordinate_008.Generated -> mapping_007.Vector
+    _____best_version_so_far.links.new(texture_coordinate_008.outputs[0], mapping_007.inputs[0])
+    #combine_xyz_004.Vector -> mapping_007.Location
+    _____best_version_so_far.links.new(combine_xyz_004.outputs[0], mapping_007.inputs[1])
+    #math_010.Value -> noise_texture_002.W
+    _____best_version_so_far.links.new(math_010.outputs[0], noise_texture_002.inputs[1])
+    #value_007.Value -> math_010.Value
+    _____best_version_so_far.links.new(value_007.outputs[0], math_010.inputs[0])
+    #colorramp_031.Color -> mix_009.Factor
+    _____best_version_so_far.links.new(colorramp_031.outputs[0], mix_009.inputs[0])
+    #colorramp_029.Color -> mix_009.A
+    _____best_version_so_far.links.new(colorramp_029.outputs[0], mix_009.inputs[6])
+    #voronoi_texture_003.Color -> colorramp_029.Fac
+    _____best_version_so_far.links.new(voronoi_texture_003.outputs[1], colorramp_029.inputs[0])
+    #value_008.Value -> wave_texture_003.Phase Offset
+    _____best_version_so_far.links.new(value_008.outputs[0], wave_texture_003.inputs[6])
+    #checker_texture_002.Fac -> voronoi_texture_003.W
+    _____best_version_so_far.links.new(checker_texture_002.outputs[1], voronoi_texture_003.inputs[1])
+    #math_010.Value -> combine_xyz_004.X
+    _____best_version_so_far.links.new(math_010.outputs[0], combine_xyz_004.inputs[0])
+    #mapping_009.Vector -> group_005.Vector
+    _____best_version_so_far.links.new(mapping_009.outputs[0], group_005.inputs[0])
+    #texture_coordinate_010.Object -> mapping_009.Vector
+    _____best_version_so_far.links.new(texture_coordinate_010.outputs[3], mapping_009.inputs[0])
+    #mix_006.Result -> emission_002.Color
+    _____best_version_so_far.links.new(mix_006.outputs[2], emission_002.inputs[0])
+    #colorramp_040.Color -> emission_003.Color
+    _____best_version_so_far.links.new(colorramp_040.outputs[0], emission_003.inputs[0])
+    #voronoi_texture_002.Distance -> colorramp_019.Fac
+    _____best_version_so_far.links.new(voronoi_texture_002.outputs[0], colorramp_019.inputs[0])
+    #value_010.Value -> group_005.Circle Size
+    _____best_version_so_far.links.new(value_010.outputs[0], group_005.inputs[4])
+    #mix_008.Result -> mix_006.B
+    _____best_version_so_far.links.new(mix_008.outputs[2], mix_006.inputs[7])
+    #mix_011.Result -> mix_009.B
+    _____best_version_so_far.links.new(mix_011.outputs[2], mix_009.inputs[7])
+    #mix_011.Result -> mix_008.A
+    _____best_version_so_far.links.new(mix_011.outputs[2], mix_008.inputs[6])
+    #colorramp_032.Color -> mix_008.B
+    _____best_version_so_far.links.new(colorramp_032.outputs[0], mix_008.inputs[7])
+    #colorramp_019.Color -> mix_008.Factor
+    _____best_version_so_far.links.new(colorramp_019.outputs[0], mix_008.inputs[0])
+    #value_012.Value -> voronoi_texture_002.Exponent
+    _____best_version_so_far.links.new(value_012.outputs[0], voronoi_texture_002.inputs[7])
+    #mapping_005.Vector -> voronoi_texture_002.Vector
+    _____best_version_so_far.links.new(mapping_005.outputs[0], voronoi_texture_002.inputs[0])
+    #texture_coordinate_006.Object -> mapping_005.Vector
+    _____best_version_so_far.links.new(texture_coordinate_006.outputs[3], mapping_005.inputs[0])
+    #voronoi_texture_003.Color -> colorramp_036.Fac
+    _____best_version_so_far.links.new(voronoi_texture_003.outputs[1], colorramp_036.inputs[0])
+    #colorramp_034.Color -> mix_011.A
+    _____best_version_so_far.links.new(colorramp_034.outputs[0], mix_011.inputs[6])
+    #voronoi_texture_003.Color -> colorramp_034.Fac
+    _____best_version_so_far.links.new(voronoi_texture_003.outputs[1], colorramp_034.inputs[0])
+    #combine_xyz_005.Vector -> group_005.Circle Location
+    _____best_version_so_far.links.new(combine_xyz_005.outputs[0], group_005.inputs[1])
+    #math_011.Value -> combine_xyz_005.Y
+    _____best_version_so_far.links.new(math_011.outputs[0], combine_xyz_005.inputs[1])
+    #value_008.Value -> wave_texture_002.Phase Offset
+    _____best_version_so_far.links.new(value_008.outputs[0], wave_texture_002.inputs[6])
+    #math_012.Value -> math_011.Value
+    _____best_version_so_far.links.new(math_012.outputs[0], math_011.inputs[1])
+    #colorramp_033.Color -> math_012.Value
+    _____best_version_so_far.links.new(colorramp_033.outputs[0], math_012.inputs[0])
+    #combine_xyz_007.Vector -> mapping_008.Location
+    _____best_version_so_far.links.new(combine_xyz_007.outputs[0], mapping_008.inputs[1])
+    #math_013.Value -> combine_xyz_007.Y
+    _____best_version_so_far.links.new(math_013.outputs[0], combine_xyz_007.inputs[1])
+    #value_009.Value -> map_range_002.Value
+    _____best_version_so_far.links.new(value_009.outputs[0], map_range_002.inputs[0])
+    #map_range_002.Result -> math_013.Value
+    _____best_version_so_far.links.new(map_range_002.outputs[0], math_013.inputs[0])
+    #map_range_003.Result -> math_014.Value
+    _____best_version_so_far.links.new(map_range_003.outputs[0], math_014.inputs[0])
+    #value_009.Value -> map_range_003.Value
+    _____best_version_so_far.links.new(value_009.outputs[0], map_range_003.inputs[0])
+    #combine_xyz_006.Vector -> mapping_008.Scale
+    _____best_version_so_far.links.new(combine_xyz_006.outputs[0], mapping_008.inputs[3])
+    #math_014.Value -> combine_xyz_006.Y
+    _____best_version_so_far.links.new(math_014.outputs[0], combine_xyz_006.inputs[1])
+    #mix_010.Result -> mix_007.B
+    _____best_version_so_far.links.new(mix_010.outputs[2], mix_007.inputs[7])
+    #voronoi_texture_003.Color -> colorramp_035.Fac
+    _____best_version_so_far.links.new(voronoi_texture_003.outputs[1], colorramp_035.inputs[0])
+    #colorramp_035.Color -> mix_011.B
+    _____best_version_so_far.links.new(colorramp_035.outputs[0], mix_011.inputs[7])
+    #voronoi_texture_003.Color -> colorramp_037.Fac
+    _____best_version_so_far.links.new(voronoi_texture_003.outputs[1], colorramp_037.inputs[0])
+    #colorramp_036.Color -> mix_010.A
+    _____best_version_so_far.links.new(colorramp_036.outputs[0], mix_010.inputs[6])
+    #colorramp_037.Color -> mix_010.B
+    _____best_version_so_far.links.new(colorramp_037.outputs[0], mix_010.inputs[7])
+    #voronoi_texture_003.Color -> colorramp_040.Fac
+    _____best_version_so_far.links.new(voronoi_texture_003.outputs[1], colorramp_040.inputs[0])
+    #wave_texture_004.Fac -> group_006.Connect to wave texture here
+    _____best_version_so_far.links.new(wave_texture_004.outputs[1], group_006.inputs[1])
+    #texture_coordinate_012.Object -> mapping_010.Vector
+    _____best_version_so_far.links.new(texture_coordinate_012.outputs[3], mapping_010.inputs[0])
+    #mapping_010.Vector -> group_006.Vector
+    _____best_version_so_far.links.new(mapping_010.outputs[0], group_006.inputs[0])
+    #group_006.Value -> colorramp_020.Fac
+    _____best_version_so_far.links.new(group_006.outputs[0], colorramp_020.inputs[0])
+    #value_013.Value -> wave_texture_004.Phase Offset
+    _____best_version_so_far.links.new(value_013.outputs[0], wave_texture_004.inputs[6])
+    #combine_xyz_009.Vector -> mapping_010.Location
+    _____best_version_so_far.links.new(combine_xyz_009.outputs[0], mapping_010.inputs[1])
+    #math_019.Value -> combine_xyz_009.Y
+    _____best_version_so_far.links.new(math_019.outputs[0], combine_xyz_009.inputs[1])
+    #value_014.Value -> map_range_004.Value
+    _____best_version_so_far.links.new(value_014.outputs[0], map_range_004.inputs[0])
+    #map_range_004.Result -> math_019.Value
+    _____best_version_so_far.links.new(map_range_004.outputs[0], math_019.inputs[0])
+    #map_range_005.Result -> math_020.Value
+    _____best_version_so_far.links.new(map_range_005.outputs[0], math_020.inputs[0])
+    #value_014.Value -> map_range_005.Value
+    _____best_version_so_far.links.new(value_014.outputs[0], map_range_005.inputs[0])
+    #combine_xyz_008.Vector -> mapping_010.Scale
+    _____best_version_so_far.links.new(combine_xyz_008.outputs[0], mapping_010.inputs[3])
+    #math_020.Value -> combine_xyz_008.Y
+    _____best_version_so_far.links.new(math_020.outputs[0], combine_xyz_008.inputs[1])
+    #colorramp_020.Color -> mix_shader_001.Shader
+    _____best_version_so_far.links.new(colorramp_020.outputs[0], mix_shader_001.inputs[1])
+    #mix_shader.Shader -> material_output_001.Surface
+    _____best_version_so_far.links.new(mix_shader.outputs[0], material_output_001.inputs[0])
+    #mix_shader.Shader -> material_output.Surface
+    _____best_version_so_far.links.new(mix_shader.outputs[0], material_output.inputs[0])
+    #value_005.Value -> voronoi_texture_001.Exponent
+    _____best_version_so_far.links.new(value_005.outputs[0], voronoi_texture_001.inputs[7])
+    return _____best_version_so_far
+
+_____best_version_so_far = _____best_version_so_far_node_group()
